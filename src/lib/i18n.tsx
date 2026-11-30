@@ -280,9 +280,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("es");
 
   useEffect(() => {
-    const savedLanguage = window.localStorage.getItem("portfolio-language");
-    if (savedLanguage === "es" || savedLanguage === "en") {
-      setLanguage(savedLanguage);
+    try {
+      const savedLanguage = window.localStorage.getItem("portfolio-language");
+      if (savedLanguage === "es" || savedLanguage === "en") {
+        setLanguage(savedLanguage);
+      }
+    } catch {
+      // Keep Spanish as the default when browser storage is unavailable.
     }
   }, []);
 
@@ -291,7 +295,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       language,
       toggleLanguage: () => setLanguage((current) => {
         const nextLanguage = current === "es" ? "en" : "es";
-        window.localStorage.setItem("portfolio-language", nextLanguage);
+        try {
+          window.localStorage.setItem("portfolio-language", nextLanguage);
+        } catch {
+          // The language still changes for the current session.
+        }
         return nextLanguage;
       }),
       t: translations[language]
