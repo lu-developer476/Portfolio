@@ -69,7 +69,7 @@ export default function ContactForm() {
       const body = (await res.json()) as { ok: boolean; error?: string };
 
       if (!res.ok || !body.ok) {
-        throw new Error(body.error || t.contact.form.unknownError);
+        throw new Error(t.contact.form.retry);
       }
 
       await baseSwal.fire({
