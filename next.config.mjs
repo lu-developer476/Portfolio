@@ -8,18 +8,13 @@ const nextConfig = {
         {
           loader: "@svgr/webpack",
           options: {
-            svgo: true,
-            svgoConfig: {
-              plugins: [
-                {
-                  name: "preset-default",
-                  params: {
-                    overrides: {
-                      removeViewBox: false
-                    }
-                  }
-                }
-              ]
+            // Keep the repository SVGs intact: SVGO can alter brand artwork,
+            // masks, filters, and other details in the original files.
+            svgo: false,
+            dimensions: false,
+            expandProps: "end",
+            svgProps: {
+              preserveAspectRatio: "xMidYMid meet"
             }
           }
         }
