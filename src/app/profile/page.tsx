@@ -101,7 +101,42 @@ function TechIcon({ label, Icon, className }: TechIconProps) {
 }
 
 export default function AboutPage() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+
+  const coreStackDescription = language === "es"
+    ? "Tecnologías que utilizo de forma recurrente para desarrollar aplicaciones web, desde la interfaz hasta la lógica del servidor."
+    : "Technologies I use regularly to build web applications, from the user interface to server-side logic.";
+
+  const coreStackSections = [
+    {
+      title: "Frontend",
+      description: language === "es"
+        ? "Interfaces, componentes reutilizables y experiencias web responsive."
+        : "Interfaces, reusable components, and responsive web experiences.",
+      items: [
+        ["React", ReactIcon],
+        ["Next.js", NextJSIcon],
+        ["TypeScript", TypeScriptIcon],
+        ["JavaScript", JavaScriptIcon],
+        ["Tailwind CSS", TailwindIcon],
+      ],
+    },
+    {
+      title: "Backend",
+      description: language === "es"
+        ? "Lógica de negocio, desarrollo de aplicaciones y servicios del servidor."
+        : "Business logic, application development, and server-side services.",
+      items: [
+        ["Node.js", NodeJSIcon],
+        ["Python", PythonIcon],
+        ["Django", DjangoIcon],
+      ],
+    },
+  ] satisfies {
+    title: string;
+    description: string;
+    items: [string, React.ComponentType<{ className?: string }>][];
+  }[];
   const techSections = [
     {
       title: "Languages",
@@ -193,6 +228,56 @@ export default function AboutPage() {
         title={t.about.skillsTitle}
         subtitle={t.about.skillsSubtitle}
       >
+        <div className="mb-6 overflow-hidden rounded-xl border border-cyber-neonGreen/25 bg-black/35 p-4 sm:p-5 md:p-6">
+          <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-cyber-neonGreen">
+                01 / CORE STACK
+              </p>
+              <h3 className="text-xl font-semibold text-cyber-gold">Core Stack</h3>
+              <p className="mt-1 max-w-3xl text-sm leading-6 text-white/70">
+                {coreStackDescription}
+              </p>
+            </div>
+
+            <span className="w-fit rounded-full border border-cyber-neonGreen/30 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.16em] text-cyber-neonGreen">
+              FULL STACK
+            </span>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {coreStackSections.map(({ title, description, items }, sectionIndex) => (
+              <div
+                key={title}
+                className="rounded-lg border border-white/10 bg-black/30 p-4 sm:p-5"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h4 className="text-base font-semibold text-white">{title}</h4>
+                  <span className="font-mono text-xs text-cyber-neonGreen/70">
+                    {String(sectionIndex + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <p className="mt-1 text-xs leading-5 text-white/55">
+                  {description}
+                </p>
+
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {items.map(([label, Icon]) => (
+                    <div
+                      key={label}
+                      className="group flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.025] px-2 py-3 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5"
+                    >
+                      <Icon className="h-8 w-8 transition-transform duration-200 group-hover:scale-110" />
+                      <span className="text-xs font-medium text-white/80">{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="w-full max-w-full overflow-hidden rounded-xl border border-white/10 bg-black/35 p-4 sm:p-5 md:p-6 space-y-4 text-white/85 leading-7">
           {techSections.slice(0, 3).map(({ title, items }) => (
             <div key={title} className={techRowClassName}>
