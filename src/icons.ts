@@ -17,6 +17,7 @@ export { default as FramerIcon } from "@/assets/svg/framer.svg";
 export { default as GeminiIcon } from "@/assets/svg/gemini.svg";
 export { default as GitHubIcon } from "@/assets/svg/github.svg";
 export { default as GitlabIcon } from "@/assets/svg/gitlab.svg";
+export { default as HaxeIcon } from "@/assets/svg/haxe.svg";
 export { default as HowlerJSIcon } from "@/assets/svg/howlerjs.svg";
 export { default as HTML5Icon } from "@/assets/svg/html5.svg";
 export { default as JavaScriptIcon } from "@/assets/svg/javascript.svg";
