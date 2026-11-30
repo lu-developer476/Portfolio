@@ -80,7 +80,7 @@ export { default as AstroIcon } from "@/assets/svg/astro.svg";
 export { default as AtlassianIcon } from "@/assets/svg/atlassian.svg";
 export { default as GoogleIcon } from "@/assets/svg/google.svg";
 export { default as LinearIcon } from "@/assets/svg/linear.svg";
-export { default as MicrosoftIcon } from "@/assets/svg/microsoft.svg";
+export const MicrosoftIcon = externalSvg("/brand-logos/microsoft.svg");
 export { default as MozillaIcon } from "@/assets/svg/mozilla.svg";
 export { default as ShopifyIcon } from "@/assets/svg/shopify.svg";
 export { default as StripeIcon } from "@/assets/svg/stripe.svg";
