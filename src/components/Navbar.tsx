@@ -9,6 +9,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { useHoverSound } from "@/lib/useHoverSound";
 import { useLanguage } from "@/lib/i18n";
+import { localizedPath } from "@/lib/routes";
 import WorldClock from "@/components/WorldClock";
 
 type ThemeMode = "dark" | "light" | "beige" | "cloud" | "galaxy";
@@ -113,7 +114,7 @@ export default function Navbar() {
               </button>
 
               {/* Nombre + Rol */}
-              <Link href="/" className="shrink-0 leading-tight">
+              <Link href={localizedPath("home", language)} className="shrink-0 leading-tight">
                 <div className="text-sm md:text-base font-semibold whitespace-nowrap">
                   Lucas Montenegro
                 </div>
@@ -142,14 +143,14 @@ export default function Navbar() {
           {/* DERECHA */}
           <nav className="relative ml-auto flex items-center justify-end gap-2 md:gap-5">
             <Link
-              href="/profile"
+              href={localizedPath("profile", language)}
               onMouseEnter={play}
               className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold tracking-widest text-cyber-gold transition hover:border-cyber-neonGreen/70 hover:text-cyber-neonGreen md:px-4 md:text-sm"
             >
               {t.nav.about}
             </Link>
             <Link
-              href="/contact"
+              href={localizedPath("contact", language)}
               onMouseEnter={play}
               className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold tracking-widest text-cyber-gold transition hover:border-cyber-neonGreen/70 hover:text-cyber-neonGreen md:px-4 md:text-sm"
             >

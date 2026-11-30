@@ -2,7 +2,13 @@ import DevLabExperience from "@/components/DevLabExperience";
 
 export const metadata = {
   description: "Herramientas prácticas para desarrollo web, ejecutadas directamente en el navegador.",
-  alternates: { canonical: "/laboratory" },
+  alternates: {
+    canonical: "/laboratory",
+    languages: {
+      "es-AR": "/laboratorio",
+      en: "/laboratory",
+    },
+  },
 };
 
 export default function DevLabPage() {

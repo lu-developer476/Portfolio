@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { getLanguageFromPathname, getLocalizedPathname } from "@/lib/routes";
 
 export type Language = "es" | "en";
 
@@ -289,34 +291,46 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>("es");
+  const pathname = usePathname();
+  const router = useRouter();
+  const [language, setLanguage] = useState<Language>(() => getLanguageFromPathname(pathname) ?? "es");
 
+  // The URL is the source of truth. This also makes direct links and browser
+  // back/forward navigation restore the language represented by the route.
   useEffect(() => {
+    const routeLanguage = getLanguageFromPathname(pathname);
+    if (!routeLanguage) return;
+
+    setLanguage(routeLanguage);
     try {
-      const savedLanguage = window.localStorage.getItem("portfolio-language");
-      if (savedLanguage === "es" || savedLanguage === "en") {
-        setLanguage(savedLanguage);
-      }
+      window.localStorage.setItem("portfolio-language", routeLanguage);
     } catch {
-      // Keep Spanish as the default when browser storage is unavailable.
+      // Routing still determines the language when storage is unavailable.
     }
-  }, []);
+  }, [pathname]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
-      toggleLanguage: () => setLanguage((current) => {
-        const nextLanguage = current === "es" ? "en" : "es";
+      toggleLanguage: () => {
+        const nextLanguage = language === "es" ? "en" : "es";
+        setLanguage(nextLanguage);
+
         try {
           window.localStorage.setItem("portfolio-language", nextLanguage);
         } catch {
           // The language still changes for the current session.
         }
-        return nextLanguage;
-      }),
+
+        const nextPathname = getLocalizedPathname(pathname, nextLanguage);
+        if (nextPathname !== pathname) {
+          const suffix = `${window.location.search}${window.location.hash}`;
+          router.push(`${nextPathname}${suffix}`);
+        }
+      },
       t: translations[language]
     }),
-    [language]
+    [language, pathname, router]
   );
 
   useEffect(() => {

@@ -7,6 +7,7 @@ import "swiper/css/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { useLanguage } from "@/lib/i18n";
+import { localizedPath } from "@/lib/routes";
 
 type ToolId = "json" | "base64" | "url" | "uuid" | "timestamp" | "hash" | "case";
 type ToolDefinition = { id: ToolId; icon: string; name: string; description: string; tag: string };
@@ -216,7 +217,7 @@ export default function DevLabExperience() {
 
   return (
     <div className="space-y-10 sm:space-y-14">
-      <Link href="/profile" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/70 transition hover:border-cyber-neonGreen/50 hover:text-cyber-neonGreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-neonGreen">
+      <Link href={localizedPath("profile", language)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/70 transition hover:border-cyber-neonGreen/50 hover:text-cyber-neonGreen focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyber-neonGreen">
         <span aria-hidden="true">←</span>{copy.back}
       </Link>
 

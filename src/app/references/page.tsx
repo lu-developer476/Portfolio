@@ -5,6 +5,7 @@ import Section from "@/components/Section";
 import CompanyLogo from "@/components/CompanyLogo";
 import { companyReferences } from "@/config/references";
 import { useLanguage } from "@/lib/i18n";
+import { localizedPath } from "@/lib/routes";
 
 export default function ReferencesPage() {
   const { language } = useLanguage();
@@ -16,7 +17,7 @@ export default function ReferencesPage() {
   return (
     <div className="references-page space-y-8">
       <div>
-        <Link href="/" className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-white/75 transition hover:border-cyber-neonGreen/60 hover:text-cyber-neonGreen">
+        <Link href={localizedPath("home", language)} className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-black/30 px-3 py-2 text-sm text-white/75 transition hover:border-cyber-neonGreen/60 hover:text-cyber-neonGreen">
           <span aria-hidden="true">←</span>{copy.back}
         </Link>
       </div>
