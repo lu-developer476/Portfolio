@@ -123,7 +123,7 @@ export default function ProjectsCarousel({ expanded = false, items = personalPro
                   >
                     {p.slug === "coming-soon"
                       ? t.projects.comingSoonTag
-                      : language === "en" ? t.projects.tags[tag] ?? tag : tag}
+                      : t.projects.tags[tag] ?? tag}
                   </span>
                 ))}
               </div>
