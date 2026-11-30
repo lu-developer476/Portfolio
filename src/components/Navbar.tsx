@@ -118,7 +118,7 @@ export default function Navbar() {
                   Lucas Montenegro
                 </div>
                 <div className="freelancer-role freelancer-role-cursor text-xs font-mono tracking-wider text-cyber-neonGreen/60">
-                  Full Stack Developer
+                  {t.nav.role}
                 </div>
               </Link>
             </div>
