@@ -232,7 +232,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
-            {coreStackSections.map(({ title, description, items }, sectionIndex) => (
+            {coreStackSections.map(({ title, description, items }) => (
               <div
                 key={title}
                 className="min-w-0 rounded-lg border border-white/10 bg-black/30 p-3 sm:p-4"
