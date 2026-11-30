@@ -8,9 +8,9 @@ import Footer from "@/components/Footer";
 import ThemeAtmosphere from "@/components/ThemeAtmosphere";
 
 const siteUrl = "https://lu-dev-portfolio.vercel.app";
-const siteTitle = "Lucas Montenegro - Full Stack Developer";
+const siteTitle = "Portfolio Digital";
 const siteDescription =
-  "Portfolio digital de Lucas Montenegro, Full Stack Developer especializado en interfaces UX/UI, frontend escalable y productos web listos para producción.";
+  "Lucas Montenegro, Desarrollador Full Stack especialista en Diseño UX/UI";
 const siteOrigin = new URL(siteUrl);
 const socialImagePath = "/og-image-20260807.png";
 const socialImage = new URL(socialImagePath, siteOrigin);
