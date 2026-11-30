@@ -7,7 +7,7 @@ export type Language = "es" | "en";
 const translations = {
   es: {
     languageName: "Español",
-    nav: { about: "Perfil", contact: "Contacto", role: "Desarrollador Full Stack", toggle: "Cambiar idioma a inglés", navigation: "Navegación", languages: "Idiomas", modes: "Modos", worldClock: "Horario mundial" },
+    nav: { about: "Perfil", contact: "Contacto", role: "Desarrollador Full Stack & Programador de Videojuegos", toggle: "Cambiar idioma a inglés", navigation: "Navegación", languages: "Idiomas", modes: "Modos", worldClock: "Horario mundial" },
     worldClock: {
       title: "Horario mundial",
       subtitle: "Detectado automáticamente según tu ubicación.",
@@ -52,7 +52,6 @@ const translations = {
       skillsSubtitle: "",
       primaryStackTitle: "Principal",
       complementaryStackTitle: "Complementarios",
-      coreStackDescription: "Tecnologías que utilizo de forma recurrente para desarrollar aplicaciones web, desde la interfaz hasta la lógica del servidor.",
       frontendDescription: "Animaciones, Componentes, Interactividad, Diseño Responsivo",
       backendDescription: "API Design, Debugging, Email APIs, Refactoring, Web Storage",
       languagesTitle: "Lenguajes",
@@ -136,7 +135,7 @@ const translations = {
   },
   en: {
     languageName: "English",
-    nav: { about: "Profile", contact: "Contact", role: "Full Stack Developer", toggle: "Switch language to Spanish", navigation: "Navigation", languages: "Languages", modes: "Modes", worldClock: "World clock" },
+    nav: { about: "Profile", contact: "Contact", role: "Full Stack Developer & Videogames Programmer", toggle: "Switch language to Spanish", navigation: "Navigation", languages: "Languages", modes: "Modes", worldClock: "World clock" },
     worldClock: {
       title: "World clock",
       subtitle: "Automatically detected from your location.",
@@ -181,7 +180,6 @@ const translations = {
       skillsSubtitle: "",
       primaryStackTitle: "Core Stack",
       complementaryStackTitle: "Complementary Stack",
-      coreStackDescription: "Technologies I regularly use to build web applications, from the interface to server-side logic.",
       frontendDescription: "Animations, Components, Interactivity, Responsive Design",
       backendDescription: "API Design, Debugging, Email APIs, Refactoring, Web Storage",
       languagesTitle: "Languages",
