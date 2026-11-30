@@ -101,7 +101,7 @@ function TechIcon({ label, Icon, className }: TechIconProps) {
 }
 
 export default function AboutPage() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
 
   const coreStackDescription = t.about.coreStackDescription;
   const techSectionTitles = {
@@ -291,7 +291,7 @@ export default function AboutPage() {
 
           {techSections.slice(3).map(({ title, items }) => (
             <div key={title} className={techRowClassName}>
-              <strong className="shrink-0">{title}</strong>
+              <strong className="shrink-0">{techSectionTitles[title as keyof typeof techSectionTitles]}</strong>
 
               <div className={iconGroupClassName}>
                 {items.map(([label, Icon, className]) => (
