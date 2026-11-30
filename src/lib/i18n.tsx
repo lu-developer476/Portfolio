@@ -7,7 +7,7 @@ export type Language = "es" | "en";
 const translations = {
   es: {
     languageName: "Español",
-    nav: { about: "Perfil", contact: "Contacto", toggle: "Cambiar idioma a inglés", navigation: "Navegación", languages: "Idiomas", modes: "Modos", worldClock: "Horario mundial" },
+    nav: { about: "Perfil", contact: "Contacto", role: "Desarrollador Full Stack", toggle: "Cambiar idioma a inglés", navigation: "Navegación", languages: "Idiomas", modes: "Modos", worldClock: "Horario mundial" },
     worldClock: {
       title: "Horario mundial",
       subtitle: "Detectado automáticamente según tu ubicación.",
@@ -24,7 +24,14 @@ const translations = {
         ux: "Interacciones claras con validaciones en tiempo real",
         backend: "Firestore + API Routes listos para escalar",
         quality: "TypeScript, componentes reutilizables y código predecible",
-        motion: "Microinteracciones y animaciones que guían sin distraer"
+        motion: "Microinteracciones y animaciones que guían sin distraer",
+        labels: {
+          performance: "Rendimiento",
+          ux: "Experiencia de usuario",
+          backend: "Backend listo",
+          quality: "Calidad del código",
+          motion: "Movimiento y UI"
+        }
       },
       fallbackTagline: "Interfaces precisas. Arquitectura limpia. Experiencia sin fricción.",
       systemStatus: "> SISTEMA: EN LINEA • ESTADO: ACTIVO • SEÑAL: ESTABLE",
@@ -129,7 +136,7 @@ const translations = {
   },
   en: {
     languageName: "English",
-    nav: { about: "Profile", contact: "Contact", toggle: "Switch language to Spanish", navigation: "Navigation", languages: "Languages", modes: "Modes", worldClock: "World clock" },
+    nav: { about: "Profile", contact: "Contact", role: "Full Stack Developer", toggle: "Switch language to Spanish", navigation: "Navigation", languages: "Languages", modes: "Modes", worldClock: "World clock" },
     worldClock: {
       title: "World clock",
       subtitle: "Automatically detected from your location.",
@@ -146,7 +153,14 @@ const translations = {
         ux: "Clear interactions with real-time validation",
         backend: "Firestore + API Routes ready to scale",
         quality: "TypeScript, reusable components, and predictable code",
-        motion: "Microinteractions and animations that guide without distracting"
+        motion: "Microinteractions and animations that guide without distracting",
+        labels: {
+          performance: "Performance",
+          ux: "User Experience",
+          backend: "Backend Ready",
+          quality: "Code Quality",
+          motion: "Motion & UI"
+        }
       },
       fallbackTagline: "Precise interfaces. Clean architecture. Frictionless experience.",
       systemStatus: "> SYSTEM: ONLINE • STATUS: DEPLOYED • SIGNAL: STABLE",
