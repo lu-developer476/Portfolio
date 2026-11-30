@@ -1661,58 +1661,9 @@ html:not([data-theme="dark"]) .footer-rights-glow {
 }
 
 
-/* Logos locales: limitar su caja sin deformar el viewBox de cada SVG. */
+/* SVG locales: conservar proporciones y transparencia originales. */
 .company-logo-svg {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.references-logo-frame {
-  background: #ffffff !important;
-  border-color: rgba(148, 163, 184, 0.55) !important;
-}
-
-.references-logo-frame svg {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.references-logo-frame--compact {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
-}
-
-/* Los iconos del perfil se muestran completos desde el primer render.
-   La animación de escritura queda reservada para sus etiquetas. */
-.profile-tech-logo {
-  display: inline-flex;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 0.25rem;
-  border: 1px solid rgba(148, 163, 184, 0.55);
-  border-radius: 0.55rem;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
-}
-
-.profile-tech-logo--compact {
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0.2rem;
-  border-radius: 0.4rem;
-}
-
-.profile-tech-logo svg {
-  display: block;
-  width: 100%;
-  height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
