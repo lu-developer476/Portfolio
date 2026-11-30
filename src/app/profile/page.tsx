@@ -26,6 +26,7 @@ import {
   GeminiIcon,
   GitHubIcon,
   GitlabIcon,
+  HaxeIcon,
   HowlerJSIcon,
   HTML5Icon,
   JavaScriptIcon,
@@ -101,9 +102,8 @@ function TechIcon({ label, Icon, className }: TechIconProps) {
 }
 
 export default function AboutPage() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
-  const coreStackDescription = t.about.coreStackDescription;
   const techSectionTitles = {
     "Languages": t.about.languagesTitle,
     "Frameworks": t.about.frameworksTitle,
@@ -154,6 +154,7 @@ export default function AboutPage() {
       items: [
         ["Alpine.js", AlpineJSIcon, iconClassName],
         ["Bootstrap", BootstrapIcon, iconClassName],
+        ["Haxe", HaxeIcon, iconClassName],
         ["Melon.js", MelonJSIcon, iconClassName],
         ["Phaser", PhaserIcon, iconClassName],
       ],
@@ -225,19 +226,7 @@ export default function AboutPage() {
           {t.about.primaryStackTitle}
         </h3>
         <div className="mb-6 overflow-hidden rounded-xl border border-cyber-neonGreen/25 bg-black/35 p-4 sm:p-5 md:p-6">
-          <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p
-                className="mt-1 max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[clamp(0.48rem,0.9vw,0.75rem)] leading-5 text-white/70"
-                title={coreStackDescription}
-              >
-                {coreStackDescription}
-              </p>
-            </div>
-
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
+          <div key={language} className="grid gap-4 md:grid-cols-2">
             {coreStackSections.map(({ title, description, items }) => (
               <div
                 key={title}
@@ -271,7 +260,7 @@ export default function AboutPage() {
         <h3 className="mb-4 text-xl font-semibold text-cyber-gold">
           {t.about.complementaryStackTitle}
         </h3>
-        <div className="w-full max-w-full overflow-hidden rounded-xl border border-white/10 bg-black/35 p-4 sm:p-5 md:p-6 space-y-4 text-white/85 leading-7">
+        <div key={language} className="w-full max-w-full overflow-hidden rounded-xl border border-white/10 bg-black/35 p-4 sm:p-5 md:p-6 space-y-4 text-white/85 leading-7">
           {techSections.slice(0, 3).map(({ title, items }) => (
             <div key={title} className={techRowClassName}>
               <strong className="shrink-0">{techSectionTitles[title as keyof typeof techSectionTitles]}</strong>
@@ -316,7 +305,7 @@ export default function AboutPage() {
                 <span className="text-lg font-semibold text-cyber-gold">{icon} {title}</span>
               </h3>
 
-              <div className={skillListClassName}>
+              <div key={language} className={skillListClassName}>
                 {skills.map((skill, skillIndex) => (
                   <span key={skillIndex} className="word delay-4">{skill}</span>
                 ))}
