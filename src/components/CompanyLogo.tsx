@@ -19,6 +19,7 @@ import {
   ShopifyIcon,
   StripeIcon,
   TailwindIcon,
+  TiendanubeIcon,
   VercelIcon,
   ViteIcon,
   WixIcon,
@@ -49,6 +50,7 @@ const localLogos: Record<string, LogoComponent> = {
   shopify: ShopifyIcon,
   stripe: StripeIcon,
   tailwindcss: TailwindIcon,
+  nuvemshop: TiendanubeIcon,
   vercel: VercelIcon,
   vite: ViteIcon,
   wix: WixIcon,
@@ -64,14 +66,13 @@ export default function CompanyLogo({
     return <Logo className={className} />;
   }
 
-  // Tiendanube currently has no matching local SVG in src/assets/svg.
-  // Keep the logo slot local and consistent instead of requesting a remote image.
+  // Unknown references stay local; known brands are mapped to their repository SVG above.
   return (
     <span
       aria-hidden="true"
       className={`flex h-full w-full items-center justify-center text-xs font-bold tracking-tight text-white/75 ${className.replace(/object-contain/g, "")}`}
     >
-      {slug === "nuvemshop" ? "TN" : slug.slice(0, 2).toUpperCase()}
+      {slug.slice(0, 2).toUpperCase()}
     </span>
   );
 }

@@ -63,3 +63,4 @@ export { default as NotionIcon } from "@/assets/svg/notion.svg";
 export { default as ShopifyIcon } from "@/assets/svg/shopify.svg";
 export { default as StripeIcon } from "@/assets/svg/stripe.svg";
 export { default as ViteIcon } from "@/assets/svg/vite.svg";
+export { default as TiendanubeIcon } from "@/assets/svg/tiendanube.svg";
