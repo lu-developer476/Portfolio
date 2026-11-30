@@ -266,6 +266,7 @@ export default function Navbar() {
             {/* Botón cerrar visible */}
             <button
               onClick={() => setOpen(false)}
+              aria-label={language === "es" ? "Cerrar imagen de perfil" : "Close profile image"}
               className="absolute -top-4 -right-4 bg-black border border-white/20 rounded-full w-10 h-10 text-white text-sm hover:border-cyber-neonGreen transition"
             >
               ✕
