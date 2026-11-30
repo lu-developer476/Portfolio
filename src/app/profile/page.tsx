@@ -103,34 +103,37 @@ function TechIcon({ label, Icon, className }: TechIconProps) {
 export default function AboutPage() {
   const { language, t } = useLanguage();
 
-  const coreStackDescription = language === "es"
-    ? "Tecnologías que utilizo de forma recurrente para desarrollar aplicaciones web, desde la interfaz hasta la lógica del servidor."
-    : "Technologies I use regularly to build web applications, from the user interface to server-side logic.";
+  const coreStackDescription = t.about.coreStackDescription;
+  const techSectionTitles = {
+    "Languages": t.about.languagesTitle,
+    "Frameworks": t.about.frameworksTitle,
+    "Libraries": t.about.librariesTitle,
+    "AI": t.about.aiTitle,
+    "Hosting & Tools": t.about.hostingToolsTitle,
+  } as const;
 
   const coreStackSections = [
     {
       title: "Frontend",
-      description: language === "es"
-        ? "Animaciones, Componentes, Interactividad, Diseño Responsivo"
-        : "Animations, Components, Interactivity, Responsive Design",
+      description: t.about.frontendDescription,
       items: [
         ["HTML5", HTML5Icon],
         ["CSS3", CSS3Icon],
-        ["React", ReactIcon],
-        ["Next.js", NextJSIcon],
-        ["TypeScript", TypeScriptIcon],
-        ["JavaScript", JavaScriptIcon],
         ["Tailwind CSS", TailwindIcon],
+        ["JavaScript", JavaScriptIcon],
+        ["React", ReactIcon],
+        ["TypeScript", TypeScriptIcon],
+        ["Next.js", NextJSIcon],
       ],
     },
     {
       title: "Backend",
-      description: "API Design, Debugging, Email APIs, Refactoring, Web Storage",
+      description: t.about.backendDescription,
       items: [
-        ["Node.js", NodeJSIcon],
-        ["Python", PythonIcon],
-        ["Django", DjangoIcon],
         ["Firebase", FirebaseIcon],
+        ["Django", DjangoIcon],
+        ["Python", PythonIcon],
+        ["Node.js", NodeJSIcon],
       ],
     },
   ] satisfies {
@@ -207,8 +210,8 @@ export default function AboutPage() {
   ] satisfies { title: string; items: [string, React.ComponentType<{ className?: string }>, string][] }[];
 
   const skillSections = [
-    { icon: "💡", title: "Soft Skills", skills: t.about.softSkills },
-    { icon: "💻", title: "Hard Skills", skills: t.about.hardSkills },
+    { icon: "💡", title: t.about.softSkillsTitle, skills: t.about.softSkills },
+    { icon: "💻", title: t.about.hardSkillsTitle, skills: t.about.hardSkills },
   ];
 
   return (
@@ -218,10 +221,16 @@ export default function AboutPage() {
         title={t.about.skillsTitle}
         subtitle={t.about.skillsSubtitle}
       >
+        <h3 className="mb-4 text-xl font-semibold text-cyber-gold">
+          {t.about.primaryStackTitle}
+        </h3>
         <div className="mb-6 overflow-hidden rounded-xl border border-cyber-neonGreen/25 bg-black/35 p-4 sm:p-5 md:p-6">
           <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mt-1 max-w-3xl text-sm leading-6 text-white/70">
+              <p
+                className="mt-1 max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-[clamp(0.48rem,0.9vw,0.75rem)] leading-5 text-white/70"
+                title={coreStackDescription}
+              >
                 {coreStackDescription}
               </p>
             </div>
@@ -259,13 +268,13 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <h3 className="mb-4 text-lg font-semibold text-cyber-gold">
-          {language === "es" ? "Complementarios" : "Complementary Stack"}
+        <h3 className="mb-4 text-xl font-semibold text-cyber-gold">
+          {t.about.complementaryStackTitle}
         </h3>
         <div className="w-full max-w-full overflow-hidden rounded-xl border border-white/10 bg-black/35 p-4 sm:p-5 md:p-6 space-y-4 text-white/85 leading-7">
           {techSections.slice(0, 3).map(({ title, items }) => (
             <div key={title} className={techRowClassName}>
-              <strong className="shrink-0">{title}</strong>
+              <strong className="shrink-0">{techSectionTitles[title as keyof typeof techSectionTitles]}</strong>
 
               <div className={iconGroupClassName}>
                 {items.map(([label, Icon, className]) => (
