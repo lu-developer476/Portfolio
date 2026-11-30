@@ -111,9 +111,11 @@ export default function AboutPage() {
     {
       title: "Frontend",
       description: language === "es"
-        ? "Interfaces, componentes reutilizables y experiencias web responsive."
-        : "Interfaces, reusable components, and responsive web experiences.",
+        ? "Animaciones, Componentes, Interactividad, Diseño Responsivo"
+        : "Animations, Components, Interactivity, Responsive Design",
       items: [
+        ["HTML5", HTML5Icon],
+        ["CSS3", CSS3Icon],
         ["React", ReactIcon],
         ["Next.js", NextJSIcon],
         ["TypeScript", TypeScriptIcon],
@@ -123,13 +125,12 @@ export default function AboutPage() {
     },
     {
       title: "Backend",
-      description: language === "es"
-        ? "Lógica de negocio, desarrollo de aplicaciones y funciones del servidor."
-        : "Business logic, application development, and server-side functionality.",
+      description: "API Design, Debugging, Email APIs, Refactoring, Web Storage",
       items: [
         ["Node.js", NodeJSIcon],
         ["Python", PythonIcon],
         ["Django", DjangoIcon],
+        ["Firebase", FirebaseIcon],
       ],
     },
   ] satisfies {
@@ -141,9 +142,7 @@ export default function AboutPage() {
     {
       title: "Languages",
       items: [
-        ["CSS3", CSS3Icon, iconClassName],
         ["CoffeeScript", CoffeeScriptIcon, iconClassName],
-        ["HTML5", HTML5Icon, iconClassName],
         ["SQL Server", SQLIcon, iconClassName],
       ],
     },
@@ -189,7 +188,6 @@ export default function AboutPage() {
         ["Docker", DockerIcon, delayedIconClassName(4)],
         ["draw.io", DrawIoIcon, delayedIconClassName(4)],
         ["Figma", FigmaIcon, delayedIconClassName(4)],
-        ["Firebase", FirebaseIcon, delayedIconClassName(4)],
         ["Framer", FramerIcon, delayedIconClassName(4)],
         ["GitHub", GitHubIcon, delayedIconClassName(4)],
         ["GitLab", GitlabIcon, delayedIconClassName(4)],
@@ -223,7 +221,6 @@ export default function AboutPage() {
         <div className="mb-6 overflow-hidden rounded-xl border border-cyber-neonGreen/25 bg-black/35 p-4 sm:p-5 md:p-6">
           <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h3 className="text-xl font-semibold text-cyber-gold">Core Stack</h3>
               <p className="mt-1 max-w-3xl text-sm leading-6 text-white/70">
                 {coreStackDescription}
               </p>
@@ -252,8 +249,8 @@ export default function AboutPage() {
                       key={label}
                       className="group flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-md border border-white/10 bg-white/[0.025] px-0.5 py-2 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5"
                     >
-                      <Icon className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
-                      <span className="whitespace-nowrap text-[0.55rem] font-medium leading-tight text-white/80 sm:text-[0.6rem]">{label}</span>
+                      <Icon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-5 sm:w-5" />
+                      <span className="whitespace-nowrap text-[0.45rem] font-medium leading-tight text-white/80 sm:text-[0.6rem]">{label}</span>
                     </div>
                   ))}
                 </div>
@@ -262,6 +259,9 @@ export default function AboutPage() {
           </div>
         </div>
 
+        <h3 className="mb-4 text-lg font-semibold text-cyber-gold">
+          {language === "es" ? "Complementarios" : "Complementary Stack"}
+        </h3>
         <div className="w-full max-w-full overflow-hidden rounded-xl border border-white/10 bg-black/35 p-4 sm:p-5 md:p-6 space-y-4 text-white/85 leading-7">
           {techSections.slice(0, 3).map(({ title, items }) => (
             <div key={title} className={techRowClassName}>
@@ -279,24 +279,6 @@ export default function AboutPage() {
               </div>
             </div>
           ))}
-
-          {/* Frontend */}
-          <div className={techRowClassName}>
-            <strong className="shrink-0">Frontend</strong>
-
-            <span className="light-electric-blue word delay-1 min-w-0">
-              {t.about.frontend}
-            </span>
-          </div>
-
-          {/* Backend */}
-          <div className={techRowClassName}>
-            <strong className="shrink-0">Backend</strong>
-
-            <span className="light-electric-blue word delay-2 min-w-0">
-              API Design, Debugging, Email APIs, Refactoring, Web Storage
-            </span>
-          </div>
 
           {techSections.slice(3).map(({ title, items }) => (
             <div key={title} className={techRowClassName}>
