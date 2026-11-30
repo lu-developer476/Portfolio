@@ -13,6 +13,8 @@ export default function DevLabSection() {
         terminal: "Terminal interactiva",
         visual: "Laboratorio visual",
         code: "Decisiones técnicas explicadas",
+        terminalHeader: "dev-lab — sesión interactiva",
+        ready: "listo",
         button: "Entrar al laboratorio",
         features: [{ title: "Interacción real", detail: "Controles y estado reactivo, sin simulaciones de backend." }, { title: "Código transparente", detail: "Cada experimento explica qué decisión técnica demuestra." }]
       }
@@ -23,6 +25,8 @@ export default function DevLabSection() {
         terminal: "Interactive terminal",
         visual: "Visual lab",
         code: "Technical decisions explained",
+        terminalHeader: "dev-lab — interactive session",
+        ready: "ready",
         button: "Enter the lab",
         features: [{ title: "Real interaction", detail: "Controls and reactive state, without backend simulation." }, { title: "Transparent code", detail: "Each experiment explains the technical decision behind it." }]
       };
@@ -43,13 +47,13 @@ export default function DevLabSection() {
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-            <span className="ml-2 text-white/40">dev-lab — interactive session</span>
+            <span className="ml-2 text-white/40">{copy.terminalHeader}</span>
           </div>
           <p className="text-cyber-neonGreen">$ initialize --experience</p>
           <p className="mt-2 text-white/65">→ {copy.terminal}</p>
           <p className="mt-1 text-white/65">→ {copy.visual}</p>
           <p className="mt-1 text-white/65">→ {copy.code}</p>
-          <div className="mt-4 flex items-center gap-2 text-cyber-gold"><span>ready</span><span className="dev-lab-title-cursor h-3.5 w-1.5 bg-cyber-neonGreen" /></div>
+          <div className="mt-4 flex items-center gap-2 text-cyber-gold"><span>{copy.ready}</span><span className="dev-lab-title-cursor h-3.5 w-1.5 bg-cyber-neonGreen" /></div>
         </div>
       </div>
       <div className="mt-7 grid gap-3 sm:grid-cols-2">
