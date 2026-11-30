@@ -25,7 +25,7 @@ export default function ReferencesPage() {
           {companyReferences.map((company) => (
             <article key={company.slug} className="flex h-full flex-col rounded-2xl border border-white/10 bg-black/35 p-5 transition duration-300 hover:border-cyber-gold/45">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="references-logo-frame flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-300/60 bg-white">
+                <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center ">
                   <CompanyLogo
                     slug={company.slug}
                     className="h-8 w-8 object-contain"
