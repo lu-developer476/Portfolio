@@ -13,7 +13,7 @@ import {
   LinearIcon,
   MicrosoftIcon,
   MozillaIcon,
-  NetlifyBrandIcon,
+  NetlifyIcon,
   NotionIcon,
   ReactIcon,
   ShopifyIcon,
@@ -26,8 +26,6 @@ import {
 
 type CompanyLogoProps = {
   slug: string;
-  logoColor: string;
-  logoUrl?: string;
   className?: string;
 };
 
@@ -45,7 +43,7 @@ const localLogos: Record<string, LogoComponent> = {
   linear: LinearIcon,
   microsoft: MicrosoftIcon,
   mozilla: MozillaIcon,
-  netlify: NetlifyBrandIcon,
+  netlify: NetlifyIcon,
   notion: NotionIcon,
   react: ReactIcon,
   shopify: ShopifyIcon,
@@ -58,25 +56,22 @@ const localLogos: Record<string, LogoComponent> = {
 
 export default function CompanyLogo({
   slug,
-  logoColor,
-  logoUrl,
-  className = "h-8 w-8 object-contain",
+  className = "h-full w-full max-h-full max-w-full object-contain",
 }: CompanyLogoProps) {
   const Logo = localLogos[slug];
 
   if (Logo) {
-    return <Logo className={className} />;
+    return <Logo aria-hidden="true" className={className} />;
   }
 
+  // Tiendanube currently has no matching local SVG in src/assets/svg.
+  // Keep the logo slot local and consistent instead of requesting a remote image.
   return (
-    <img
-      src={logoUrl ?? `https://cdn.simpleicons.org/${slug}/${logoColor}`}
-      alt=""
-      width="32"
-      height="32"
-      loading="lazy"
-      decoding="async"
-      className={className}
-    />
+    <span
+      aria-hidden="true"
+      className={`flex h-full w-full items-center justify-center text-xs font-bold tracking-tight text-white/75 ${className.replace(/object-contain/g, "")}`}
+    >
+      {slug === "nuvemshop" ? "TN" : slug.slice(0, 2).toUpperCase()}
+    </span>
   );
 }

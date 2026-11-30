@@ -59,7 +59,6 @@ export { default as GoogleIcon } from "@/assets/svg/google.svg";
 export { default as LinearIcon } from "@/assets/svg/linear.svg";
 export { default as MicrosoftIcon } from "@/assets/svg/microsoft.svg";
 export { default as MozillaIcon } from "@/assets/svg/mozilla.svg";
-export { default as NetlifyBrandIcon } from "@/assets/svg/netlify.svg";
 export { default as NotionIcon } from "@/assets/svg/notion.svg";
 export { default as ShopifyIcon } from "@/assets/svg/shopify.svg";
 export { default as StripeIcon } from "@/assets/svg/stripe.svg";
