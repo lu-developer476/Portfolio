@@ -26,10 +26,7 @@ const socialImageMetadata = {
 
 export const metadata: Metadata = {
   metadataBase: siteOrigin,
-  title: {
-    default: siteTitle,
-    template: `%s | ${siteTitle}`
-  },
+  title: "Portfolio Digital",
   description: siteDescription,
   alternates: {
     canonical: siteUrl
