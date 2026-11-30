@@ -93,8 +93,8 @@ function TechIcon({ label, Icon, className }: TechIconProps) {
 
   return (
     <span className="flex w-[4.75rem] flex-col items-center gap-1 text-center text-[0.6rem] leading-tight text-white/70 sm:w-20 sm:text-[0.65rem]">
-      <span className={animationClassName}>
-        <Icon className={iconPresentationClass(className)} />
+      <span className="profile-tech-logo" aria-hidden="true">
+        <Icon className={`${iconPresentationClass(className)} profile-tech-icon-svg`} />
       </span>
       <span className={`${animationClassName} whitespace-nowrap`}>{label}</span>
     </span>
@@ -247,7 +247,7 @@ export default function AboutPage() {
                       key={label}
                       className="group flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-md border border-white/10 bg-white/[0.025] px-0.5 py-2 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5"
                     >
-                      <Icon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-5 sm:w-5" />
+                      <span className="profile-tech-logo profile-tech-logo--compact" aria-hidden="true"><Icon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-5 sm:w-5" /></span>
                       <span className="whitespace-nowrap text-[0.45rem] font-medium leading-tight text-white/80 sm:text-[0.6rem]">{label}</span>
                     </div>
                   ))}

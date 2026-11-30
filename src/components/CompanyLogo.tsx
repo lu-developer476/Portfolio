@@ -63,7 +63,7 @@ export default function CompanyLogo({
   const Logo = localLogos[slug];
 
   if (Logo) {
-    return <Logo className={className} />;
+    return <Logo className={`company-logo-svg ${className}`} />;
   }
 
   // Unknown references stay local; known brands are mapped to their repository SVG above.

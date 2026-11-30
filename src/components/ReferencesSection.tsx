@@ -25,7 +25,7 @@ export default function ReferencesSection() {
           aria-label={duplicate ? undefined : `${company.name}: ${isSpanish ? company.focusEs : company.focusEn}`}
           className="references-logo-item group"
         >
-          <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center">
+          <span aria-hidden="true" className="references-logo-frame references-logo-frame--compact flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-300/60 bg-white p-1">
             <CompanyLogo
               slug={company.slug}
               className="h-7 w-7 shrink-0 object-contain opacity-80 transition duration-300 group-hover:scale-110 group-hover:opacity-100"
