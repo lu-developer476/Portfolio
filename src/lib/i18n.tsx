@@ -42,8 +42,20 @@ const translations = {
     },
     about: {
       skillsTitle: "Stack tecnológico",
-      skillsSubtitle: "Principal",
-      hardSkills: ["AI Automation", "Agentic Experience", "Customer Experience", "UI/UX", "Flujo de procesos", "Bases de datos", "Herramientas digitales", "Maquetación Web", "Prototipado", "Storytelling", "UI Editing", "UX Writing", "User Research"],
+      skillsSubtitle: "",
+      primaryStackTitle: "Principal",
+      complementaryStackTitle: "Complementarios",
+      coreStackDescription: "Tecnologías que utilizo de forma recurrente para desarrollar aplicaciones web, desde la interfaz hasta la lógica del servidor.",
+      frontendDescription: "Animaciones, Componentes, Interactividad, Diseño Responsivo",
+      backendDescription: "API Design, Debugging, Email APIs, Refactoring, Web Storage",
+      languagesTitle: "Lenguajes",
+      frameworksTitle: "Frameworks",
+      librariesTitle: "Bibliotecas",
+      aiTitle: "IA",
+      hostingToolsTitle: "Hosting y herramientas",
+      softSkillsTitle: "Habilidades interpersonales",
+      hardSkillsTitle: "Habilidades técnicas",
+      hardSkills: ["Automatización de IA", "Experiencias con agentes", "Experiencia del cliente", "UI/UX", "Flujos de procesos", "Bases de datos", "Herramientas digitales", "Maquetación web", "Prototipado", "Narrativa", "Edición de interfaz", "Redacción UX", "Investigación de usuarios"],
       softSkills: ["Adaptación", "Análisis de datos", "Colaboración", "Comunicación", "Creatividad", "Mediación", "Proactividad", "Sinergia"],
       projectsTitle: "Proyectos desplegados",
       projectsSubtitle: "",
@@ -109,7 +121,10 @@ const translations = {
         "coming-soon": "☑️ Nuevos proyectos en fase de desarrollo."
       },
       titles: { ajedrez: "Ajedrez", hangman: "El Ahorcado", "coming-soon": "En proceso…" },
-      tags: {} as Record<string, string>
+      tags: {
+        "User Experience": "Experiencia de usuario",
+        "Motion Design": "Diseño en movimiento",
+      } as Record<string, string>
     }
   },
   en: {
@@ -149,7 +164,19 @@ const translations = {
     },
     about: {
       skillsTitle: "Technology Stack",
-      skillsSubtitle: "Core Stack",
+      skillsSubtitle: "",
+      primaryStackTitle: "Core Stack",
+      complementaryStackTitle: "Complementary Stack",
+      coreStackDescription: "Technologies I regularly use to build web applications, from the interface to server-side logic.",
+      frontendDescription: "Animations, Components, Interactivity, Responsive Design",
+      backendDescription: "API Design, Debugging, Email APIs, Refactoring, Web Storage",
+      languagesTitle: "Languages",
+      frameworksTitle: "Frameworks",
+      librariesTitle: "Libraries",
+      aiTitle: "AI",
+      hostingToolsTitle: "Hosting & Tools",
+      softSkillsTitle: "Soft Skills",
+      hardSkillsTitle: "Technical Skills",
       hardSkills: ["AI Automation", "Agentic Experience", "Customer Experience", "UI/UX", "Process flows", "Databases", "Digital tools", "Web layout", "Prototyping", "Storytelling", "UI Editing", "UX Writing", "User Research"],
       softSkills: ["Adaptability", "Data analysis", "Collaboration", "Communication", "Creativity", "Mediation", "Proactivity", "Synergy"],
       projectsTitle: "Completed work",
@@ -220,6 +247,8 @@ const translations = {
         "frogger-rally": "Web video game developed with Python and Django with an integrated database. Deployed on Render.",
         "do-fu-ioh": "Web video game developed with Python and Django with an integrated database. Deployed on Render.",
         "2042": "Web-based game developed with Python and Django. Deployed on Render.",
+        "grupo-meridiano": "Real estate website built to manage and showcase property listings. Deployed on Vercel.",
+        "gestoría-ays": "Official website for consulting and administrative services. Deployed on Netlify.",
         "coming-soon": "☑️ New projects currently in development."
       },
       titles: { ajedrez: "Chess", hangman: "Hangman", "coming-soon": "In progress…" },
@@ -228,7 +257,10 @@ const translations = {
         "Educación": "Education",
         "Tecnología": "Technology",
         "Edición Digital": "Digital Editing",
-        "Arte Animado": "Animated Art"
+        "Arte Animado": "Animated Art",
+        "Inmobiliaria": "Real Estate",
+        "Consultora": "Consulting",
+        "Asistencia y Simplicidad": "Assistance and Simplicity"
       } as Record<string, string>
     }
   }
@@ -247,10 +279,21 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("es");
 
+  useEffect(() => {
+    const savedLanguage = window.localStorage.getItem("portfolio-language");
+    if (savedLanguage === "es" || savedLanguage === "en") {
+      setLanguage(savedLanguage);
+    }
+  }, []);
+
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
-      toggleLanguage: () => setLanguage((current) => (current === "es" ? "en" : "es")),
+      toggleLanguage: () => setLanguage((current) => {
+        const nextLanguage = current === "es" ? "en" : "es";
+        window.localStorage.setItem("portfolio-language", nextLanguage);
+        return nextLanguage;
+      }),
       t: translations[language]
     }),
     [language]
