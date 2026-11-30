@@ -15,11 +15,11 @@ export default function Hero() {
 
   const stats = useMemo(
     () => [
-      { label: "Performance", value: "⚙️ + 📈", hint: t.hero.stats.performance },
-      { label: "User Experience", value: "🧭 + 🔎", hint: t.hero.stats.ux },
-      { label: "Backend Ready", value: "🔐 + 🛠️ + 🌐", hint: t.hero.stats.backend },
-      { label: "Code Quality", value: "🧩 + ✅", hint: t.hero.stats.quality },
-      { label: "Motion & UI", value: "🎬 + ✨", hint: t.hero.stats.motion }
+      { label: t.hero.stats.labels.performance, value: "⚙️ + 📈", hint: t.hero.stats.performance },
+      { label: t.hero.stats.labels.ux, value: "🧭 + 🔎", hint: t.hero.stats.ux },
+      { label: t.hero.stats.labels.backend, value: "🔐 + 🛠️ + 🌐", hint: t.hero.stats.backend },
+      { label: t.hero.stats.labels.quality, value: "🧩 + ✅", hint: t.hero.stats.quality },
+      { label: t.hero.stats.labels.motion, value: "🎬 + ✨", hint: t.hero.stats.motion }
     ],
     [t.hero.stats]
   );
