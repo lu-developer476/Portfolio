@@ -50,3 +50,17 @@ export { default as VantaJSIcon } from "@/assets/svg/vantajs.svg";
 export { default as VercelIcon } from "@/assets/svg/vercelhosting.svg";
 export { default as WhimsicalIcon } from "@/assets/svg/whimsical.svg";
 export { default as WixIcon } from "@/assets/svg/wix.svg";
+
+export { default as AdobeIcon } from "@/assets/svg/adobe.svg";
+export { default as AppleIcon } from "@/assets/svg/apple.svg";
+export { default as AstroIcon } from "@/assets/svg/astro.svg";
+export { default as AtlassianIcon } from "@/assets/svg/atlassian.svg";
+export { default as GoogleIcon } from "@/assets/svg/google.svg";
+export { default as LinearIcon } from "@/assets/svg/linear.svg";
+export { default as MicrosoftIcon } from "@/assets/svg/microsoft.svg";
+export { default as MozillaIcon } from "@/assets/svg/mozilla.svg";
+export { default as NetlifyBrandIcon } from "@/assets/svg/netlify.svg";
+export { default as NotionIcon } from "@/assets/svg/notion.svg";
+export { default as ShopifyIcon } from "@/assets/svg/shopify.svg";
+export { default as StripeIcon } from "@/assets/svg/stripe.svg";
+export { default as ViteIcon } from "@/assets/svg/vite.svg";
