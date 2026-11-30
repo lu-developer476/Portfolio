@@ -61,7 +61,7 @@ export default function CompanyLogo({
   const Logo = localLogos[slug];
 
   if (Logo) {
-    return <Logo aria-hidden="true" className={className} />;
+    return <Logo className={className} />;
   }
 
   // Tiendanube currently has no matching local SVG in src/assets/svg.

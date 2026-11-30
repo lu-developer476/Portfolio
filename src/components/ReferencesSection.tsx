@@ -28,8 +28,6 @@ export default function ReferencesSection() {
           <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center">
             <CompanyLogo
               slug={company.slug}
-              logoColor={company.logoColor}
-              logoUrl={company.logoUrl}
               className="h-7 w-7 shrink-0 object-contain opacity-80 transition duration-300 group-hover:scale-110 group-hover:opacity-100"
             />
           </span>

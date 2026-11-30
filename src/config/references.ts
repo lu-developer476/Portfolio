@@ -1,9 +1,6 @@
 export type CompanyReference = {
   name: string;
   slug: string;
-  logoUrl?: string;
-  logoMode?: "crop-left";
-  logoColor: string;
   referenceUrl: string;
   focusEs: string;
   focusEn: string;

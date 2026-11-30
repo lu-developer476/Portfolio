@@ -28,8 +28,6 @@ export default function ReferencesPage() {
                 <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5">
                   <CompanyLogo
                     slug={company.slug}
-                    logoColor={company.logoColor}
-                    logoUrl={company.logoUrl}
                     className="h-8 w-8 object-contain"
                   />
                 </span>
