@@ -124,8 +124,8 @@ export default function AboutPage() {
     {
       title: "Backend",
       description: language === "es"
-        ? "Lógica de negocio, desarrollo de aplicaciones y servicios del servidor."
-        : "Business logic, application development, and server-side services.",
+        ? "Lógica de negocio, desarrollo de aplicaciones y funciones del servidor."
+        : "Business logic, application development, and server-side functionality.",
       items: [
         ["Node.js", NodeJSIcon],
         ["Python", PythonIcon],
@@ -144,11 +144,7 @@ export default function AboutPage() {
         ["CSS3", CSS3Icon, iconClassName],
         ["CoffeeScript", CoffeeScriptIcon, iconClassName],
         ["HTML5", HTML5Icon, iconClassName],
-        ["JavaScript", JavaScriptIcon, iconClassName],
-        ["Node.js", NodeJSIcon, iconClassName],
-        ["Python", PythonIcon, iconClassName],
         ["SQL Server", SQLIcon, iconClassName],
-        ["TypeScript", TypeScriptIcon, iconClassName],
       ],
     },
     {
@@ -156,9 +152,7 @@ export default function AboutPage() {
       items: [
         ["Alpine.js", AlpineJSIcon, iconClassName],
         ["Bootstrap", BootstrapIcon, iconClassName],
-        ["Django", DjangoIcon, iconClassName],
         ["Melon.js", MelonJSIcon, iconClassName],
-        ["Next.js", NextJSIcon, iconClassName],
         ["Phaser", PhaserIcon, iconClassName],
       ],
     },
@@ -170,10 +164,8 @@ export default function AboutPage() {
         ["Cropper.js", CropperJSIcon, iconClassName],
         ["Howler.js", HowlerJSIcon, iconClassName],
         ["Matter.js", MatterJSIcon, iconClassName],
-        ["React", ReactIcon, iconClassName],
         ["SweetAlert2", SweetAlert2Icon, iconClassName],
         ["Swiper.js", SwiperJSIcon, iconClassName],
-        ["Tailwind", TailwindIcon, iconClassName],
         ["Three.js", ThreeJSIcon, iconClassName],
         ["Tone.js", ToneJSIcon, iconClassName],
         ["Vanta.js", VantaJSIcon, iconClassName],
@@ -231,45 +223,37 @@ export default function AboutPage() {
         <div className="mb-6 overflow-hidden rounded-xl border border-cyber-neonGreen/25 bg-black/35 p-4 sm:p-5 md:p-6">
           <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-cyber-neonGreen">
-                01 / CORE STACK
-              </p>
               <h3 className="text-xl font-semibold text-cyber-gold">Core Stack</h3>
               <p className="mt-1 max-w-3xl text-sm leading-6 text-white/70">
                 {coreStackDescription}
               </p>
             </div>
 
-            <span className="w-fit rounded-full border border-cyber-neonGreen/30 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.16em] text-cyber-neonGreen">
-              FULL STACK
-            </span>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
             {coreStackSections.map(({ title, description, items }, sectionIndex) => (
               <div
                 key={title}
-                className="rounded-lg border border-white/10 bg-black/30 p-4 sm:p-5"
+                className="min-w-0 rounded-lg border border-white/10 bg-black/30 p-3 sm:p-4"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <h4 className="text-base font-semibold text-white">{title}</h4>
-                  <span className="font-mono text-xs text-cyber-neonGreen/70">
-                    {String(sectionIndex + 1).padStart(2, "0")}
-                  </span>
-                </div>
+                <h4 className="text-base font-semibold text-white">{title}</h4>
 
                 <p className="mt-1 text-xs leading-5 text-white/55">
                   {description}
                 </p>
 
-                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <div
+                  className="mt-3 grid min-w-0 gap-1"
+                  style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+                >
                   {items.map(([label, Icon]) => (
                     <div
                       key={label}
-                      className="group flex min-h-[5.5rem] flex-col items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.025] px-2 py-3 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5"
+                      className="group flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-md border border-white/10 bg-white/[0.025] px-0.5 py-2 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5"
                     >
-                      <Icon className="h-8 w-8 transition-transform duration-200 group-hover:scale-110" />
-                      <span className="text-xs font-medium text-white/80">{label}</span>
+                      <Icon className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+                      <span className="whitespace-nowrap text-[0.55rem] font-medium leading-tight text-white/80 sm:text-[0.6rem]">{label}</span>
                     </div>
                   ))}
                 </div>
