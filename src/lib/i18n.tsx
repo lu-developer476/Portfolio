@@ -42,8 +42,7 @@ const translations = {
     },
     about: {
       skillsTitle: "Stack tecnológico",
-      skillsSubtitle: "",
-      frontend: "Animaciones, Componentes, Interactive, Responsive, Carousels",
+      skillsSubtitle: "Principal",
       hardSkills: ["AI Automation", "Agentic Experience", "Customer Experience", "UI/UX", "Flujo de procesos", "Bases de datos", "Herramientas digitales", "Maquetación Web", "Prototipado", "Storytelling", "UI Editing", "UX Writing", "User Research"],
       softSkills: ["Adaptación", "Análisis de datos", "Colaboración", "Comunicación", "Creatividad", "Mediación", "Proactividad", "Sinergia"],
       projectsTitle: "Proyectos desplegados",
@@ -149,9 +148,8 @@ const translations = {
       ]
     },
     about: {
-      skillsTitle: "Skills and knowledge",
-      skillsSubtitle: "Tools, technologies, and abilities I have acquired and applied in real projects.",
-      frontend: "Animations, Components, Interactivity, Responsive Design, Carousels",
+      skillsTitle: "Technology Stack",
+      skillsSubtitle: "Core Stack",
       hardSkills: ["AI Automation", "Agentic Experience", "Customer Experience", "UI/UX", "Process flows", "Databases", "Digital tools", "Web layout", "Prototyping", "Storytelling", "UI Editing", "UX Writing", "User Research"],
       softSkills: ["Adaptability", "Data analysis", "Collaboration", "Communication", "Creativity", "Mediation", "Proactivity", "Synergy"],
       projectsTitle: "Completed work",
