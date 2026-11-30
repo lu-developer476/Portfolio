@@ -1,29 +1,9 @@
-import { createElement } from "react";
-
-type ExternalSvgProps = { className?: string };
-
-function externalSvg(src: string, invertOnLight = false) {
-  return function ExternalSvgIcon({ className }: ExternalSvgProps) {
-    return createElement("img", {
-      src,
-      alt: "",
-      "aria-hidden": true,
-      draggable: false,
-      decoding: "async",
-      className: [className, invertOnLight ? "brand-logo-invert-on-light" : ""]
-        .filter(Boolean)
-        .join(" "),
-      style: { objectFit: "contain" },
-    });
-  };
-}
-
-export const AdobeIcon = externalSvg("/brand-logos/adobe.svg");
-export const FigmaIcon = externalSvg("/brand-logos/figma.svg");
-export const FramerIcon = externalSvg("/brand-logos/framer.svg", true);
-export const NotionIcon = externalSvg("/brand-logos/notion.svg", true);
-export const ReactIcon = externalSvg("/brand-logos/react.svg");
-export const ViteIcon = externalSvg("/brand-logos/vite.svg");
+export { default as AdobeIcon } from "@/assets/svg/adobe.svg";
+export { default as FigmaIcon } from "@/assets/svg/figma.svg";
+export { default as FramerIcon } from "@/assets/svg/framer.svg";
+export { default as NotionIcon } from "@/assets/svg/notion.svg";
+export { default as ReactIcon } from "@/assets/svg/react.svg";
+export { default as ViteIcon } from "@/assets/svg/vite.svg";
 
 export { default as AlpineJSIcon } from "@/assets/svg/alpinejs.svg";
 export { default as AnimeJSIcon } from "@/assets/svg/animejs.svg";
@@ -80,7 +60,7 @@ export { default as AstroIcon } from "@/assets/svg/astro.svg";
 export { default as AtlassianIcon } from "@/assets/svg/atlassian.svg";
 export { default as GoogleIcon } from "@/assets/svg/google.svg";
 export { default as LinearIcon } from "@/assets/svg/linear.svg";
-export const MicrosoftIcon = externalSvg("/brand-logos/microsoft.svg");
+export { default as MicrosoftIcon } from "@/assets/svg/microsoft.svg";
 export { default as MozillaIcon } from "@/assets/svg/mozilla.svg";
 export { default as ShopifyIcon } from "@/assets/svg/shopify.svg";
 export { default as StripeIcon } from "@/assets/svg/stripe.svg";

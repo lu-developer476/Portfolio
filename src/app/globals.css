@@ -1454,10 +1454,3 @@ html:not([data-theme="dark"]) .footer-rights-glow {
   object-fit: contain;
 }
 
-
-/* Los logotipos monocromáticos claros conservan contraste en temas claros. */
-html[data-theme="light"] .brand-logo-invert-on-light,
-html[data-theme="cloud"] .brand-logo-invert-on-light,
-html[data-theme="beige"] .brand-logo-invert-on-light {
-  filter: invert(1);
-}
