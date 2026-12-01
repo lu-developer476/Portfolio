@@ -1454,3 +1454,15 @@ html:not([data-theme="dark"]) .footer-rights-glow {
   object-fit: contain;
 }
 
+
+
+/* El rol del Navbar ocupa una línea completa en tablet y mobile. */
+@media (max-width: 1023px) {
+  .navbar-mobile-role .freelancer-role {
+    width: 100%;
+    max-width: none;
+    white-space: nowrap;
+    font-size: clamp(0.38rem, 2.4vw, 0.75rem);
+    letter-spacing: 0.02em;
+  }
+}
