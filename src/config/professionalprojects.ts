@@ -15,7 +15,7 @@ export const professionalProjects: Project[] = [
     slug: "la-buena-mesa",
     title: "La Buena Mesa",
     year: "2026",
-    description: "Landing page gastronómica realizada con React y Typescript. Desplegado en Vercel.",
+    description: "Single Page Application (SPA) gastronómica realizada con React y Typescript. Desplegado en Vercel.",
     tags: ["HTML", "CSS", "TypeScript", "React", "UX/UI", "Vercel"],
     demo: "https://labuenamesa.vercel.app/",
   },
