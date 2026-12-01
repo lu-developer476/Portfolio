@@ -23,7 +23,7 @@ export const professionalProjects: Project[] = [
     slug: "gran-milla",
     title: "Gran Milla",
     year: "2026",
-    description: "SPA turística realizada con React y Typescript. Desplegado con Vercel.",
+    description: "Single Page Application (SPA) turística realizada con React y Typescript. Desplegado con Vercel.",
     tags: ["HTML", "CSS", "TypeScript", "React", "UX/UI", "Vercel"],
     demo: "https://granmilla.vercel.app/",
   },
