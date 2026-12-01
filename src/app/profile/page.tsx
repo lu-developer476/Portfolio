@@ -239,12 +239,12 @@ export default function AboutPage() {
                 </p>
 
                 <div
-                  className={`mt-3 grid min-w-0 gap-1 ${items.length === 7 ? "grid-cols-3 sm:grid-cols-4 xl:grid-cols-7" : "grid-cols-4"}`}
+                  className={`mt-3 grid min-w-0 gap-1 ${items.length === 7 ? "grid-cols-12 xl:grid-cols-7" : "grid-cols-4"}`}
                 >
-                  {items.map(([label, Icon]) => (
+                  {items.map(([label, Icon], index) => (
                     <div
                       key={label}
-                      className="group flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-md border border-white/10 bg-white/[0.025] px-0.5 py-2 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5"
+                      className={`group flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-md border border-white/10 bg-white/[0.025] px-0.5 py-2 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5 ${items.length === 7 ? (index < 3 ? "col-span-4 xl:col-span-1" : "col-span-3 xl:col-span-1") : ""}`}
                     >
                       <span className="profile-tech-logo profile-tech-logo--compact" aria-hidden="true"><Icon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-5 sm:w-5" /></span>
                       <span className="min-w-0 max-w-full text-[0.44rem] font-medium leading-tight text-white/80 sm:text-[0.52rem] xl:text-[0.58rem] [overflow-wrap:anywhere]">{label}</span>
