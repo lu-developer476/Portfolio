@@ -95,7 +95,7 @@ export default function Navbar() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 md:px-6 md:py-5 lg:min-h-[88px]">
 
           {/* IDENTIDAD + MENÚ RESPONSIVE */}
-          <div className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 lg:w-auto lg:flex-nowrap lg:justify-start">
+          <div className="flex w-full items-center justify-between gap-3 lg:w-auto lg:justify-start">
             <div className="flex min-w-0 items-center gap-3 md:gap-4">
 
               {/* Avatar responsive */}
@@ -114,11 +114,11 @@ export default function Navbar() {
               </button>
 
               {/* Nombre + Rol */}
-              <Link href={localizedPath("home", language)} className="min-w-0 leading-tight">
+              <Link href={localizedPath("home", language)} className="shrink-0 leading-tight">
                 <div className="text-sm md:text-base font-semibold whitespace-nowrap">
                   Lucas Montenegro
                 </div>
-                <div className="freelancer-role freelancer-role-cursor hidden whitespace-nowrap text-xs font-mono tracking-wider text-cyber-neonGreen/60 lg:block">
+                <div className="freelancer-role freelancer-role-cursor text-xs font-mono tracking-wider text-cyber-neonGreen/60">
                   {t.nav.role}
                 </div>
               </Link>
@@ -138,13 +138,6 @@ export default function Navbar() {
             >
               ☰
             </button>
-
-            {/* Rol en una franja propia para tablet y mobile */}
-            <div className="navbar-mobile-role min-w-0 basis-full lg:hidden">
-              <div className="freelancer-role freelancer-role-cursor text-xs font-mono tracking-wider text-cyber-neonGreen/60">
-                {t.nav.role}
-              </div>
-            </div>
           </div>
 
           {/* DERECHA */}
