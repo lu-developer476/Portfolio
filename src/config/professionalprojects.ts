@@ -60,6 +60,14 @@ export const professionalProjects: Project[] = [
     demo: "https://asistenciaysimplicidad.netlify.app/",
   },
   {
+    slug: "carpintería-el-xeneize",
+    title: "Carpintería El Xeneize",
+    year: "2026",
+    description: "Landing Page de servicios de carpintería. Desplegado en Lovable.",
+    tags: ["Carpintería", "React", "TypeScript", "User Experience", "UX/UI", "Lovable"],
+    demo: "https://carpinteriaelxeneize.lovable.app/",
+  },
+  {
     slug: "coming-soon",
     title: "En proceso…",
     year: "❔",
