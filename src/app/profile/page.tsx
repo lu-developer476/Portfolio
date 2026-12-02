@@ -236,8 +236,16 @@ export default function AboutPage() {
     [...skills].sort((a, b) => a.localeCompare(b, language, { sensitivity: "base" }));
 
   const skillSections = [
-    { icon: "💡", title: t.about.softSkillsTitle, skills: sortSkills(t.about.softSkills) },
-    { icon: "💻", title: t.about.hardSkillsTitle, skills: sortSkills(t.about.hardSkills) },
+    {
+      icon: "💡",
+      title: t.about.softSkillsTitle,
+      skills: language === "es" ? t.about.softSkills : sortSkills(t.about.softSkills),
+    },
+    {
+      icon: "💻",
+      title: t.about.hardSkillsTitle,
+      skills: language === "es" ? t.about.hardSkills : sortSkills(t.about.hardSkills),
+    },
   ];
 
   return (
