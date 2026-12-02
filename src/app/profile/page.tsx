@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Section from "@/components/Section";
 import ProjectsCarousel from "@/components/ProjectsCarousel";
 import DevLabSection from "@/components/DevLabSection";
@@ -87,6 +88,58 @@ function iconPresentationClass(className: string) {
     .split(" ")
     .filter((classToken) => classToken !== "word" && !classToken.startsWith("delay-"))
     .join(" ");
+}
+
+function SkillLabel({ skill }: { skill: string }) {
+  const containerRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const text = textRef.current;
+
+    if (!container || !text) return;
+
+    const fitText = () => {
+      // Reset first so each measurement starts from the original text size.
+      text.style.fontSize = "";
+
+      const availableWidth = container.clientWidth;
+      const textWidth = text.scrollWidth;
+
+      if (!availableWidth || !textWidth || textWidth <= availableWidth) return;
+
+      const baseFontSize = Number.parseFloat(window.getComputedStyle(text).fontSize);
+      const fittedFontSize = baseFontSize * (availableWidth / textWidth);
+
+      text.style.fontSize = `${fittedFontSize}px`;
+    };
+
+    fitText();
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(fitText) : null;
+
+    resizeObserver?.observe(container);
+    window.addEventListener("resize", fitText);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", fitText);
+    };
+  }, [skill]);
+
+  return (
+    <span ref={containerRef} className="block w-full min-w-0 overflow-hidden">
+      <span
+        ref={textRef}
+        className="word delay-4 inline-block"
+        style={{ whiteSpace: "nowrap", overflowWrap: "normal", wordBreak: "normal" }}
+      >
+        {skill}
+      </span>
+    </span>
+  );
 }
 
 function TechIcon({ label, Icon, className }: TechIconProps) {
@@ -338,8 +391,8 @@ export default function AboutPage() {
               </h3>
 
               <div key={language} className={skillListClassName}>
-                {skills.map((skill, skillIndex) => (
-                  <span key={skillIndex} className="word delay-4">{skill}</span>
+                {skills.map((skill) => (
+                  <SkillLabel key={skill} skill={skill} />
                 ))}
               </div>
             </div>
