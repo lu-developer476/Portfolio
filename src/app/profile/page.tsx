@@ -137,6 +137,28 @@ export default function AboutPage() {
         ["Node.js", NodeJSIcon],
       ],
     },
+    {
+      title: t.about.collaborativePlatformTitle,
+      description: t.about.collaborativePlatformDescription,
+      items: [["GitHub", GitHubIcon]],
+    },
+    {
+      title: t.about.cloudDeploymentsTitle,
+      description: t.about.cloudDeploymentsDescription,
+      items: [
+        ["Netlify", NetlifyIcon],
+        ["Vercel", VercelIcon],
+        ["Render", RenderIcon],
+      ],
+    },
+    {
+      title: t.about.artificialIntelligenceTitle,
+      description: t.about.artificialIntelligenceDescription,
+      items: [
+        ["OpenAI", OpenAIIcon],
+        ["Gemini", GeminiIcon],
+      ],
+    },
   ] satisfies {
     title: string;
     description: string;
@@ -179,9 +201,7 @@ export default function AboutPage() {
       title: "AI",
       items: [
         ["ElevenLabs", ElevenLabsIcon, delayedIconClassName(3)],
-        ["Gemini", GeminiIcon, delayedIconClassName(3)],
         ["n8n", N8nIcon, delayedIconClassName(3)],
-        ["OpenAI", OpenAIIcon, delayedIconClassName(3)],
         ["v0", V0Icon, delayedIconClassName(3)],
       ],
     },
@@ -194,18 +214,14 @@ export default function AboutPage() {
         ["draw.io", DrawIoIcon, delayedIconClassName(4)],
         ["Figma", FigmaIcon, delayedIconClassName(4)],
         ["Framer", FramerIcon, delayedIconClassName(4)],
-        ["GitHub", GitHubIcon, delayedIconClassName(4)],
         ["GitLab", GitlabIcon, delayedIconClassName(4)],
         ["Lovable", LovableIcon, delayedIconClassName(4)],
-        ["Netlify", NetlifyIcon, delayedIconClassName(4)],
         ["Photoshop", PhotoshopIcon, delayedIconClassName(4)],
         ["Postman", PostmanIcon, delayedIconClassName(4)],
         ["Power BI", PowerBiIcon, delayedIconClassName(4)],
-        ["Render", RenderIcon, delayedIconClassName(4)],
         ["Resend", ResendIcon, delayedIconClassName(4)],
         ["StackBlitz", StackBlitzIcon, delayedIconClassName(4)],
         ["Supabase", SupabaseIcon, delayedIconClassName(4)],
-        ["Vercel", VercelIcon, delayedIconClassName(4)],
         ["Whimsical", WhimsicalIcon, delayedIconClassName(4)],
         ["Wix", WixIcon, delayedIconClassName(4)],
       ],
@@ -241,7 +257,7 @@ export default function AboutPage() {
                 </p>
 
                 <div
-                  className={`mt-3 grid min-w-0 gap-1 ${items.length === 7 ? "grid-cols-12 xl:grid-cols-7" : "grid-cols-4"}`}
+                  className={`mt-3 grid min-w-0 gap-1 ${items.length === 7 ? "grid-cols-12 xl:grid-cols-7" : items.length === 1 ? "grid-cols-1" : items.length === 2 ? "grid-cols-2" : items.length === 3 ? "grid-cols-3" : "grid-cols-4"}`}
                 >
                   {items.map(([label, Icon], index) => (
                     <div
