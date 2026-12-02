@@ -138,6 +138,11 @@ export default function AboutPage() {
       ],
     },
     {
+      title: t.about.layoutTitle,
+      description: t.about.layoutDescription,
+      items: [["Figma", FigmaIcon]],
+    },
+    {
       title: t.about.collaborativePlatformTitle,
       description: t.about.collaborativePlatformDescription,
       items: [["GitHub", GitHubIcon]],
@@ -212,7 +217,6 @@ export default function AboutPage() {
         ["CapCut", CapCutIcon, delayedIconClassName(4)],
         ["Docker", DockerIcon, delayedIconClassName(4)],
         ["draw.io", DrawIoIcon, delayedIconClassName(4)],
-        ["Figma", FigmaIcon, delayedIconClassName(4)],
         ["Framer", FramerIcon, delayedIconClassName(4)],
         ["GitLab", GitlabIcon, delayedIconClassName(4)],
         ["Lovable", LovableIcon, delayedIconClassName(4)],
