@@ -1467,13 +1467,11 @@ html:not([data-theme="dark"]) .footer-rights-glow {
 }
 
 
-/* Los logos son elementos gráficos: no deben heredar el recorte ni la animación de escritura del texto. */
+/* Wrapper común para centrar los logos sin alterar su animación de entrada. */
 .profile-tech-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  clip-path: none;
-  animation: none;
 }
 
 .profile-tech-logo > svg {
