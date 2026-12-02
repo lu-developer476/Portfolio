@@ -71,7 +71,7 @@ const translations = {
       hostingToolsTitle: "Hosting y herramientas",
       softSkillsTitle: "Habilidades interpersonales",
       hardSkillsTitle: "Habilidades técnicas",
-      hardSkills: ["Análisis Funcional", "Base de datos", "Diagrama de procesos", "Excel", "Escritura UX", "Experiencia del Cliente", "Diseño UX/UI", "Investigación del Usuario", "Metodologías Ágiles", "Narrativa"],
+      hardSkills: ["Análisis Funcional", "Base de datos", "Diagrama de procesos", "Diseño UX/UI", "Escritura UX", "Excel", "Experiencia del Cliente", "Investigación del Usuario", "Metodologías Ágiles", "Narrativa"],
       softSkills: ["Adaptabilidad", "Autonomía", "Colaboración", "Comunicación efectiva", "Empatía", "Organización", "Liderazgo", "Proactividad", "Resiliencia", "Responsabilidad"],
       projectsTitle: "Proyectos desplegados",
       projectsSubtitle: "",
