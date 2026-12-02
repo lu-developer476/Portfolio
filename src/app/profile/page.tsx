@@ -162,8 +162,7 @@ export default function AboutPage() {
     "Languages": t.about.languagesTitle,
     "Frameworks": t.about.frameworksTitle,
     "Libraries": t.about.librariesTitle,
-    "AI": t.about.aiTitle,
-    "Hosting & Tools": t.about.hostingToolsTitle,
+    "Tools": t.about.toolsTitle,
   } as const;
 
   const coreStackSections = [
@@ -204,7 +203,6 @@ export default function AboutPage() {
       title: t.about.cloudDeploymentsTitle,
       description: t.about.cloudDeploymentsDescription,
       items: [
-        ["Netlify", NetlifyIcon],
         ["Vercel", VercelIcon],
         ["Render", RenderIcon],
       ],
@@ -256,15 +254,7 @@ export default function AboutPage() {
       ],
     },
     {
-      title: "AI",
-      items: [
-        ["ElevenLabs", ElevenLabsIcon, delayedIconClassName(3)],
-        ["n8n", N8nIcon, delayedIconClassName(3)],
-        ["v0", V0Icon, delayedIconClassName(3)],
-      ],
-    },
-    {
-      title: "Hosting & Tools",
+      title: "Tools",
       items: [
         ["Canva", CanvaIcon, delayedIconClassName(4)],
         ["CapCut", CapCutIcon, delayedIconClassName(4)],
@@ -272,6 +262,7 @@ export default function AboutPage() {
         ["draw.io", DrawIoIcon, delayedIconClassName(4)],
         ["Framer", FramerIcon, delayedIconClassName(4)],
         ["GitLab", GitlabIcon, delayedIconClassName(4)],
+        ["Netlify", NetlifyIcon, delayedIconClassName(4)],
         ["Lovable", LovableIcon, delayedIconClassName(4)],
         ["Photoshop", PhotoshopIcon, delayedIconClassName(4)],
         ["Postman", PostmanIcon, delayedIconClassName(4)],
@@ -281,6 +272,9 @@ export default function AboutPage() {
         ["Supabase", SupabaseIcon, delayedIconClassName(4)],
         ["Whimsical", WhimsicalIcon, delayedIconClassName(4)],
         ["Wix", WixIcon, delayedIconClassName(4)],
+        ["ElevenLabs", ElevenLabsIcon, delayedIconClassName(3)],
+        ["n8n", N8nIcon, delayedIconClassName(3)],
+        ["v0", V0Icon, delayedIconClassName(3)],
       ],
     },
   ] satisfies { title: string; items: [string, React.ComponentType<{ className?: string }>, string][] }[];
