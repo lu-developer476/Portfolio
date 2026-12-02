@@ -1465,3 +1465,21 @@ html:not([data-theme="dark"]) .footer-rights-glow {
     white-space: nowrap;
   }
 }
+
+
+/* Los logos son elementos gráficos: no deben heredar el recorte ni la animación de escritura del texto. */
+.profile-tech-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: none;
+  animation: none;
+}
+
+.profile-tech-logo > svg {
+  display: block;
+  flex-shrink: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}

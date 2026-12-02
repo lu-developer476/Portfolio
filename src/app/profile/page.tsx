@@ -94,7 +94,7 @@ function TechIcon({ label, Icon, className }: TechIconProps) {
 
   return (
     <span className="flex w-[4.75rem] flex-col items-center gap-1 text-center text-[0.6rem] leading-tight text-white/70 sm:w-20 sm:text-[0.65rem]">
-      <span className={animationClassName}>
+      <span className="profile-tech-logo">
         <Icon className={iconPresentationClass(className)} />
       </span>
       <span className={`${animationClassName} whitespace-nowrap`}>{label}</span>
