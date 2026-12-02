@@ -232,9 +232,12 @@ export default function AboutPage() {
     },
   ] satisfies { title: string; items: [string, React.ComponentType<{ className?: string }>, string][] }[];
 
+  const sortSkills = (skills: readonly string[]) =>
+    [...skills].sort((a, b) => a.localeCompare(b, language, { sensitivity: "base" }));
+
   const skillSections = [
-    { icon: "💡", title: t.about.softSkillsTitle, skills: t.about.softSkills },
-    { icon: "💻", title: t.about.hardSkillsTitle, skills: t.about.hardSkills },
+    { icon: "💡", title: t.about.softSkillsTitle, skills: sortSkills(t.about.softSkills) },
+    { icon: "💻", title: t.about.hardSkillsTitle, skills: sortSkills(t.about.hardSkills) },
   ];
 
   return (
