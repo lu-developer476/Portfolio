@@ -1467,17 +1467,4 @@ html:not([data-theme="dark"]) .footer-rights-glow {
 }
 
 
-/* Wrapper común para centrar los logos sin alterar su animación de entrada. */
-.profile-tech-logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.profile-tech-logo > svg {
-  display: block;
-  flex-shrink: 0;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
