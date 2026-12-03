@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
-import "swiper/css/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
 import { useHoverSound } from "@/lib/useHoverSound";
 import { useLanguage } from "@/lib/i18n";
 import { localizedPath } from "@/lib/routes";
@@ -29,6 +28,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [clockOpen, setClockOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>("dark");
+  const themeSwiperRef = useRef<SwiperInstance | null>(null);
   const { play } = useHoverSound("bleep");
   const { language, toggleLanguage, t } = useLanguage();
   const themes: Array<{ mode: ThemeMode; label: string; icon: string; title: string }> = [
@@ -193,9 +193,9 @@ export default function Navbar() {
 
                   <div>
                     <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.28em] text-white/45">{t.nav.modes}</p>
+                    <div className="relative">
                     <Swiper
-                      modules={[Navigation]}
-                      navigation
+                      onSwiper={(swiper) => { themeSwiperRef.current = swiper; }}
                       spaceBetween={10}
                       slidesPerView={1}
                       className="projects-arrow-carousel modes-card-carousel"
@@ -221,6 +221,13 @@ export default function Navbar() {
                         </SwiperSlide>
                       ))}
                     </Swiper>
+                    <button type="button" className="swiper-chevron-nav swiper-chevron-nav-prev swiper-chevron-nav-compact" onClick={() => themeSwiperRef.current?.slidePrev()} aria-label={language === "es" ? "Tema anterior" : "Previous theme"}>
+                      <ChevronLeft size={15} strokeWidth={1.8} aria-hidden="true" />
+                    </button>
+                    <button type="button" className="swiper-chevron-nav swiper-chevron-nav-next swiper-chevron-nav-compact" onClick={() => themeSwiperRef.current?.slideNext()} aria-label={language === "es" ? "Tema siguiente" : "Next theme"}>
+                      <ChevronRight size={15} strokeWidth={1.8} aria-hidden="true" />
+                    </button>
+                    </div>
                   </div>
 
                   <div>
