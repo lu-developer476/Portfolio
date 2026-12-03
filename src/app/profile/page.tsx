@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Section from "@/components/Section";
 import ProjectsCarousel from "@/components/ProjectsCarousel";
 import DevLabSection from "@/components/DevLabSection";
@@ -99,7 +99,7 @@ function SkillLabel({ skill }: { skill: string }) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const container = containerRef.current;
     const text = textRef.current;
 
