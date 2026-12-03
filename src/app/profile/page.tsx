@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Section from "@/components/Section";
 import ProjectsCarousel from "@/components/ProjectsCarousel";
 import DevLabSection from "@/components/DevLabSection";
@@ -99,38 +99,60 @@ function SkillLabel({ skill }: { skill: string }) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const container = containerRef.current;
     const text = textRef.current;
 
     if (!container || !text) return;
 
+    let animationFrame = 0;
+    let active = true;
+
     const fitText = () => {
-      // Reset first so each measurement starts from the original text size.
-      text.style.fontSize = "";
+      // Measure at the original responsive font size on every pass.
+      text.style.removeProperty("font-size");
 
-      const availableWidth = container.clientWidth;
-      const textWidth = text.scrollWidth;
-
-      if (!availableWidth || !textWidth || textWidth <= availableWidth) return;
-
+      const availableWidth = container.getBoundingClientRect().width;
+      const textWidth = text.getBoundingClientRect().width;
       const baseFontSize = Number.parseFloat(window.getComputedStyle(text).fontSize);
-      const fittedFontSize = baseFontSize * (availableWidth / textWidth);
 
+      if (
+        !availableWidth ||
+        !textWidth ||
+        !baseFontSize ||
+        textWidth <= availableWidth
+      ) {
+        return;
+      }
+
+      // Leave a small safety margin to avoid clipping caused by fractional pixels.
+      const fittedFontSize = baseFontSize * (availableWidth / textWidth) * 0.96;
       text.style.fontSize = `${fittedFontSize}px`;
+    };
+
+    const scheduleFit = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(fitText);
     };
 
     fitText();
 
     const resizeObserver =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(fitText) : null;
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleFit) : null;
 
     resizeObserver?.observe(container);
-    window.addEventListener("resize", fitText);
+    window.addEventListener("resize", scheduleFit);
+
+    // Re-measure after web fonts finish loading, even if the container did not resize.
+    void document.fonts?.ready.then(() => {
+      if (active) scheduleFit();
+    });
 
     return () => {
+      active = false;
+      window.cancelAnimationFrame(animationFrame);
       resizeObserver?.disconnect();
-      window.removeEventListener("resize", fitText);
+      window.removeEventListener("resize", scheduleFit);
     };
   }, [skill]);
 
