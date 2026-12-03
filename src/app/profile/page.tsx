@@ -384,12 +384,19 @@ export default function AboutPage() {
                 <span className="text-lg font-semibold text-cyber-gold">{icon} {title}</span>
               </h3>
 
-              <p
+              <div
                 key={language}
-                className="pl-5 sm:pl-7 lg:pl-8 2xl:pl-10 text-sm sm:text-base 2xl:text-lg leading-relaxed text-white/70"
+                className="grid w-full grid-cols-5 gap-2 pl-5 sm:gap-3 sm:pl-7 lg:pl-8 2xl:pl-10"
               >
-                <span className="word delay-2 [overflow-wrap:normal] [word-break:normal]">{skills.join(" · ")}</span>
-              </p>
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="flex min-h-10 min-w-0 items-center justify-center rounded-md border border-cyber-neonGreen/20 bg-black/25 px-1 py-2 text-center text-[0.52rem] leading-tight text-white/75 transition-colors duration-200 hover:border-cyber-neonGreen/50 hover:bg-cyber-neonGreen/5 sm:min-h-11 sm:px-2 sm:text-xs xl:text-sm 2xl:text-base"
+                  >
+                    <span className="word delay-2 [overflow-wrap:anywhere]">{skill}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         ))}
