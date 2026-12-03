@@ -390,7 +390,7 @@ export default function AboutPage() {
               >
                 {skills.map((skill) => (
                   <span key={skill} className="min-w-0 whitespace-nowrap">
-                    <span className={`word delay-2 ${skill === "Experiencia del Cliente" || skill === "Investigación del Usuario" ? "text-[0.4rem] sm:text-[0.5rem] md:text-[0.55rem] lg:text-sm" : ""}`}>{skill}</span>
+                    <span className={`word delay-2 ${skill === "Experiencia del Cliente" || skill === "Investigación del Usuario" ? "text-[0.5rem] sm:text-[0.5rem] md:text-[0.55rem] lg:text-sm" : ""}`}>{skill}</span>
                   </span>
                 ))}
               </div>
