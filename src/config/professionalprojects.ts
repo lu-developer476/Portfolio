@@ -28,14 +28,6 @@ export const professionalProjects: Project[] = [
     demo: "https://granmilla.vercel.app/",
   },
   {
-    slug: "ascendo-crescendo",
-    title: "Ascendo Crescendo",
-    year: "2026",
-    description: "Plataforma digital de mentoría para estudiantes, desarrolladores y profesionales del sector tecnológico. Desplegado en Wix.",
-    tags: ["Mentoría", "Educación", "Tecnología", "UX/UI", "Wix"],
-    demo: "https://lu-dev.wixsite.com/ascendo-crescendo",
-  },
-  {
     slug: "arkhe",
     title: "ARKHÉ",
     year: "2026",
