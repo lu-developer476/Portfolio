@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useState, useEffect } from "react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -137,7 +137,7 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyber-gold/70 bg-black/70  text-cyber-gold shadow-[0_0_18px_rgba(250,204,21,0.16)] transition hover:border-cyber-neonGreen hover:text-cyber-neonGreen lg:hidden"
             >
-              {menuOpen ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.8} aria-hidden="true" />}
+              {menuOpen ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>}
             </button>
           </div>
 
@@ -168,7 +168,7 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               className="hidden h-10 w-10 items-center justify-center rounded-full border border-cyber-gold/70 bg-black/70  text-cyber-gold shadow-[0_0_18px_rgba(250,204,21,0.16)] transition hover:border-cyber-neonGreen hover:text-cyber-neonGreen lg:flex"
             >
-              {menuOpen ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.8} aria-hidden="true" />}
+              {menuOpen ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>}
             </button>
 
             {menuOpen && (
