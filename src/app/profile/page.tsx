@@ -75,8 +75,7 @@ type TechIconProps = {
   className: string;
 };
 
-const iconClassName = "w-7 h-7 word delay-0";
-const delayedIconClassName = (delay: number) => `w-7 h-7 word delay-${delay}`;
+const iconClassName = "w-7 h-7 word delay-1";
 const techRowClassName = "grid gap-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center sm:gap-5";
 const primaryTechRowClassName = "grid gap-3 lg:grid-cols-[8.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-5 lg:gap-y-3";
 const iconGroupClassName = "grid w-full min-w-0 grid-cols-5 justify-items-center gap-x-1 gap-y-4 sm:gap-x-2 lg:gap-x-3";
@@ -139,7 +138,7 @@ function SkillLabel({ skill }: { skill: string }) {
     <span ref={containerRef} className="block w-full min-w-0 overflow-hidden">
       <span
         ref={textRef}
-        className="word delay-4 inline-block"
+        className="word delay-2 inline-block"
         style={{ whiteSpace: "nowrap", overflowWrap: "normal", wordBreak: "normal" }}
       >
         {skill}
@@ -304,31 +303,31 @@ export default function AboutPage() {
     {
       title: "Tools",
       items: [
-        ["Canva", CanvaIcon, delayedIconClassName(3)],
-        ["CapCut", CapCutIcon, delayedIconClassName(3)],
-        ["Claude", ClaudeIcon, delayedIconClassName(3)],
-        ["Docker", DockerIcon, delayedIconClassName(3)],
-        ["Draw.io", DrawIoIcon, delayedIconClassName(3)],
-        ["ElevenLabs", ElevenLabsIcon, delayedIconClassName(3)],
-        ["Framer", FramerIcon, delayedIconClassName(3)],
-        ["GitLab", GitlabIcon, delayedIconClassName(3)],
-        ["Jira", JiraIcon, delayedIconClassName(3)],
-        ["Lovable", LovableIcon, delayedIconClassName(3)],
-        ["n8n", N8nIcon, delayedIconClassName(3)],
-        ["Netlify", NetlifyIcon, delayedIconClassName(3)],
-        ["Photoshop", PhotoshopIcon, delayedIconClassName(3)],
-        ["Planner", PlannerIcon, delayedIconClassName(3)],
-        ["Postman", PostmanIcon, delayedIconClassName(3)],
-        ["Power BI", PowerBiIcon, delayedIconClassName(3)],
-        ["Resend", ResendIcon, delayedIconClassName(3)],
-        ["SQL Server", SQLIcon, delayedIconClassName(3)],
-        ["StackBlitz", StackBlitzIcon, delayedIconClassName(3)],
-        ["Supabase", SupabaseIcon, delayedIconClassName(3)],
-        ["Teams", TeamsIcon, delayedIconClassName(3)],
-        ["Trello", TrelloIcon, delayedIconClassName(3)],
-        ["v0", V0Icon, delayedIconClassName(3)],
-        ["Whimsical", WhimsicalIcon, delayedIconClassName(3)],
-        ["Wix", WixIcon, delayedIconClassName(3)],
+        ["Canva", CanvaIcon, iconClassName],
+        ["CapCut", CapCutIcon, iconClassName],
+        ["Claude", ClaudeIcon, iconClassName],
+        ["Docker", DockerIcon, iconClassName],
+        ["Draw.io", DrawIoIcon, iconClassName],
+        ["ElevenLabs", ElevenLabsIcon, iconClassName],
+        ["Framer", FramerIcon, iconClassName],
+        ["GitLab", GitlabIcon, iconClassName],
+        ["Jira", JiraIcon, iconClassName],
+        ["Lovable", LovableIcon, iconClassName],
+        ["n8n", N8nIcon, iconClassName],
+        ["Netlify", NetlifyIcon, iconClassName],
+        ["Photoshop", PhotoshopIcon, iconClassName],
+        ["Planner", PlannerIcon, iconClassName],
+        ["Postman", PostmanIcon, iconClassName],
+        ["Power BI", PowerBiIcon, iconClassName],
+        ["Resend", ResendIcon, iconClassName],
+        ["SQL Server", SQLIcon, iconClassName],
+        ["StackBlitz", StackBlitzIcon, iconClassName],
+        ["Supabase", SupabaseIcon, iconClassName],
+        ["Teams", TeamsIcon, iconClassName],
+        ["Trello", TrelloIcon, iconClassName],
+        ["v0", V0Icon, iconClassName],
+        ["Whimsical", WhimsicalIcon, iconClassName],
+        ["Wix", WixIcon, iconClassName],
       ],
     },
   ] satisfies { title: string; items: [string, React.ComponentType<{ className?: string }>, string][] }[];
@@ -380,8 +379,8 @@ export default function AboutPage() {
                       key={label}
                       className={`group flex min-w-0 min-h-14 flex-col items-center justify-center gap-1 rounded-md border border-white/10 bg-white/[0.025] px-0.5 py-2 text-center transition-colors duration-200 hover:border-cyber-neonGreen/40 hover:bg-cyber-neonGreen/5 ${items.length === 7 ? (index < 3 ? "col-span-4 xl:col-span-1" : "col-span-3 xl:col-span-1") : ""}`}
                     >
-                      <span className="profile-tech-logo profile-tech-logo--compact" aria-hidden="true"><Icon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-5 sm:w-5" /></span>
-                      <span className="min-w-0 max-w-full text-[0.44rem] font-medium leading-tight text-white/80 sm:text-[0.52rem] xl:text-[0.58rem] [overflow-wrap:anywhere]">{label}</span>
+                      <span className="profile-tech-logo profile-tech-logo--compact word delay-0" aria-hidden="true"><Icon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110 sm:h-5 sm:w-5" /></span>
+                      <span className="word delay-0 min-w-0 max-w-full text-[0.44rem] font-medium leading-tight text-white/80 sm:text-[0.52rem] xl:text-[0.58rem] [overflow-wrap:anywhere]">{label}</span>
                     </div>
                   ))}
                 </div>
