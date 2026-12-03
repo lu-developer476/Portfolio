@@ -78,7 +78,7 @@ type TechIconProps = {
 const iconClassName = "w-7 h-7 word delay-0";
 const delayedIconClassName = (delay: number) => `w-7 h-7 word delay-${delay}`;
 const techRowClassName = "grid gap-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center sm:gap-5";
-const iconGroupClassName = "grid grid-cols-[repeat(auto-fit,minmax(4.75rem,4.75rem))] justify-start gap-x-3 gap-y-4 sm:grid-cols-[repeat(auto-fit,minmax(5rem,5rem))] sm:gap-x-4 lg:gap-x-5";
+const iconGroupClassName = "grid w-full min-w-0 grid-cols-5 justify-items-center gap-x-1 gap-y-4 sm:gap-x-2 lg:gap-x-3";
 const skillListClassName = "skills-list grid grid-cols-2 lg:grid-cols-5 gap-2 text-sm text-cyber-neonGreen/60";
 
 function labelAnimationClass(className: string) {
@@ -149,13 +149,56 @@ function SkillLabel({ skill }: { skill: string }) {
 
 function TechIcon({ label, Icon, className }: TechIconProps) {
   const animationClassName = labelAnimationClass(className);
+  const labelContainerRef = useRef<HTMLSpanElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const container = labelContainerRef.current;
+    const text = labelRef.current;
+
+    if (!container || !text) return;
+
+    const fitLabel = () => {
+      // Restore the responsive base size before measuring each time.
+      text.style.fontSize = "";
+
+      const availableWidth = container.clientWidth;
+      const textWidth = text.scrollWidth;
+
+      if (!availableWidth || !textWidth || textWidth <= availableWidth) return;
+
+      const baseFontSize = Number.parseFloat(window.getComputedStyle(text).fontSize);
+      text.style.fontSize = `${baseFontSize * (availableWidth / textWidth)}px`;
+    };
+
+    fitLabel();
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(fitLabel) : null;
+
+    resizeObserver?.observe(container);
+    window.addEventListener("resize", fitLabel);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", fitLabel);
+    };
+  }, [label]);
 
   return (
-    <span className="flex w-[4.75rem] flex-col items-center gap-1 text-center text-[0.6rem] leading-tight text-white/70 sm:w-20 sm:text-[0.65rem]">
+    <span className="flex w-full min-w-0 flex-col items-center gap-1 text-center text-[0.6rem] leading-tight text-white/70 sm:text-[0.65rem]">
       <span className={animationClassName}>
         <Icon className={iconPresentationClass(className)} />
       </span>
-      <span className={`${animationClassName} whitespace-nowrap`}>{label}</span>
+      <span ref={labelContainerRef} className="block w-full min-w-0 overflow-hidden">
+        <span
+          ref={labelRef}
+          className={`${animationClassName} inline-block whitespace-nowrap`}
+          style={{ whiteSpace: "nowrap", overflowWrap: "normal", wordBreak: "normal" }}
+        >
+          {label}
+        </span>
+      </span>
     </span>
   );
 }
@@ -258,33 +301,87 @@ export default function AboutPage() {
       ],
     },
     {
-      title: "Tools",
+function TechIcon({ label, Icon, className }: TechIconProps) {
+  const animationClassName = labelAnimationClass(className);
+  const labelContainerRef = useRef<HTMLSpanElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const container = labelContainerRef.current;
+    const text = labelRef.current;
+
+    if (!container || !text) return;
+
+    const fitLabel = () => {
+      // Restore the responsive base size before measuring each time.
+      text.style.fontSize = "";
+
+      const availableWidth = container.clientWidth;
+      const textWidth = text.scrollWidth;
+
+      if (!availableWidth || !textWidth || textWidth <= availableWidth) return;
+
+      const baseFontSize = Number.parseFloat(window.getComputedStyle(text).fontSize);
+      text.style.fontSize = `${baseFontSize * (availableWidth / textWidth)}px`;
+    };
+
+    fitLabel();
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(fitLabel) : null;
+
+    resizeObserver?.observe(container);
+    window.addEventListener("resize", fitLabel);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", fitLabel);
+    };
+  }, [label]);
+
+  return (
+    <span className="flex w-full min-w-0 flex-col items-center gap-1 text-center text-[0.6rem] leading-tight text-white/70 sm:text-[0.65rem]">
+      <span className={animationClassName}>
+        <Icon className={iconPresentationClass(className)} />
+      </span>
+      <span ref={labelContainerRef} className="block w-full min-w-0 overflow-hidden">
+        <span
+          ref={labelRef}
+          className={`${animationClassName} inline-block whitespace-nowrap`}
+          style={{ whiteSpace: "nowrap", overflowWrap: "normal", wordBreak: "normal" }}
+        >
+          {label}
+        </span>
+      </span>
+    </span>
+  );
+}      title: "Tools",
       items: [
-        ["Canva", CanvaIcon, delayedIconClassName(4)],
-        ["CapCut", CapCutIcon, delayedIconClassName(4)],
-        ["Claude", ClaudeIcon, delayedIconClassName(4)],
-        ["Docker", DockerIcon, delayedIconClassName(4)],
-        ["draw.io", DrawIoIcon, delayedIconClassName(4)],
-        ["ElevenLabs", ElevenLabsIcon, delayedIconClassName(4)],
-        ["Framer", FramerIcon, delayedIconClassName(4)],
-        ["GitLab", GitlabIcon, delayedIconClassName(4)],
-        ["Jira", JiraIcon, delayedIconClassName(4)],
-        ["Lovable", LovableIcon, delayedIconClassName(4)],
-        ["n8n", N8nIcon, delayedIconClassName(4)],
-        ["Netlify", NetlifyIcon, delayedIconClassName(4)],
-        ["Photoshop", PhotoshopIcon, delayedIconClassName(4)],
-        ["Planner", PlannerIcon, delayedIconClassName(4)],
-        ["Postman", PostmanIcon, delayedIconClassName(4)],
-        ["Power BI", PowerBiIcon, delayedIconClassName(4)],
-        ["Resend", ResendIcon, delayedIconClassName(4)],
-        ["SQL Server", SQLIcon, delayedIconClassName(4)],
-        ["StackBlitz", StackBlitzIcon, delayedIconClassName(4)],
-        ["Supabase", SupabaseIcon, delayedIconClassName(4)],
-        ["Teams", TeamsIcon, delayedIconClassName(4)],
-        ["Trello", TrelloIcon, delayedIconClassName(4)],
-        ["v0", V0Icon, delayedIconClassName(4)],
-        ["Whimsical", WhimsicalIcon, delayedIconClassName(4)],
-        ["Wix", WixIcon, delayedIconClassName(4)],
+        ["Canva", CanvaIcon, delayedIconClassName(3)],
+        ["CapCut", CapCutIcon, delayedIconClassName(3)],
+        ["Claude", ClaudeIcon, delayedIconClassName(3)],
+        ["Docker", DockerIcon, delayedIconClassName(3)],
+        ["draw.io", DrawIoIcon, delayedIconClassName(3)],
+        ["ElevenLabs", ElevenLabsIcon, delayedIconClassName(3)],
+        ["Framer", FramerIcon, delayedIconClassName(3)],
+        ["GitLab", GitlabIcon, delayedIconClassName(3)],
+        ["Jira", JiraIcon, delayedIconClassName(3)],
+        ["Lovable", LovableIcon, delayedIconClassName(3)],
+        ["n8n", N8nIcon, delayedIconClassName(3)],
+        ["Netlify", NetlifyIcon, delayedIconClassName(3)],
+        ["Photoshop", PhotoshopIcon, delayedIconClassName(3)],
+        ["Planner", PlannerIcon, delayedIconClassName(3)],
+        ["Postman", PostmanIcon, delayedIconClassName(3)],
+        ["Power BI", PowerBiIcon, delayedIconClassName(3)],
+        ["Resend", ResendIcon, delayedIconClassName(3)],
+        ["SQL Server", SQLIcon, delayedIconClassName(3)],
+        ["StackBlitz", StackBlitzIcon, delayedIconClassName(3)],
+        ["Supabase", SupabaseIcon, delayedIconClassName(3)],
+        ["Teams", TeamsIcon, delayedIconClassName(3)],
+        ["Trello", TrelloIcon, delayedIconClassName(3)],
+        ["v0", V0Icon, delayedIconClassName(3)],
+        ["Whimsical", WhimsicalIcon, delayedIconClassName(3)],
+        ["Wix", WixIcon, delayedIconClassName(3)],
       ],
     },
   ] satisfies { title: string; items: [string, React.ComponentType<{ className?: string }>, string][] }[];
