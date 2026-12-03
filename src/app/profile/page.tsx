@@ -308,7 +308,7 @@ export default function AboutPage() {
         ["CapCut", CapCutIcon, delayedIconClassName(3)],
         ["Claude", ClaudeIcon, delayedIconClassName(3)],
         ["Docker", DockerIcon, delayedIconClassName(3)],
-        ["draw.io", DrawIoIcon, delayedIconClassName(3)],
+        ["Draw.io", DrawIoIcon, delayedIconClassName(3)],
         ["ElevenLabs", ElevenLabsIcon, delayedIconClassName(3)],
         ["Framer", FramerIcon, delayedIconClassName(3)],
         ["GitLab", GitlabIcon, delayedIconClassName(3)],
