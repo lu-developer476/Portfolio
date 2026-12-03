@@ -79,7 +79,6 @@ const iconClassName = "w-7 h-7 word delay-1";
 const techRowClassName = "grid gap-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center sm:gap-5";
 const primaryTechRowClassName = "grid gap-3 lg:grid-cols-[8.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-5 lg:gap-y-3";
 const iconGroupClassName = "grid w-full min-w-0 grid-cols-5 justify-items-center gap-x-1 gap-y-4 sm:gap-x-2 lg:gap-x-3";
-const skillListClassName = "skills-list grid grid-cols-2 lg:grid-cols-5 gap-2 text-sm text-cyber-neonGreen/60";
 
 function labelAnimationClass(className: string) {
   return className
@@ -93,19 +92,6 @@ function iconPresentationClass(className: string) {
     .split(" ")
     .filter((classToken) => classToken !== "word" && !classToken.startsWith("delay-"))
     .join(" ");
-}
-
-function SkillLabel({ skill }: { skill: string }) {
-  return (
-    <span className="block w-full min-w-0 overflow-hidden">
-      <span
-        className="word delay-2 inline-block whitespace-nowrap text-[0.6rem] sm:text-[0.7rem] lg:text-sm"
-        style={{ whiteSpace: "nowrap", overflowWrap: "normal", wordBreak: "normal" }}
-      >
-        {skill}
-      </span>
-    </span>
-  );
 }
 
 function TechIcon({ label, Icon, className }: TechIconProps) {
@@ -394,15 +380,16 @@ export default function AboutPage() {
             <hr className={`my-6 border-t ${index ? "border-white/25" : "border-white/20"}`} />
 
             <div className="mt-6">
-              <h3 className="text-white/90 font-semibold mb-2">
+              <h3 className="mb-2 text-white/90 font-semibold">
                 <span className="text-lg font-semibold text-cyber-gold">{icon} {title}</span>
               </h3>
 
-              <div key={language} className={skillListClassName}>
-                {skills.map((skill) => (
-                  <SkillLabel key={skill} skill={skill} />
-                ))}
-              </div>
+              <p
+                key={language}
+                className="pl-5 sm:pl-7 lg:pl-8 2xl:pl-10 text-sm sm:text-base 2xl:text-lg leading-relaxed text-white/70"
+              >
+                <span className="word delay-2">{skills.join(" · ")}</span>
+              </p>
             </div>
           </div>
         ))}
