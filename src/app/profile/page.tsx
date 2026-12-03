@@ -386,14 +386,11 @@ export default function AboutPage() {
 
               <div
                 key={language}
-                className="grid w-full grid-cols-5 gap-2 pl-5 sm:gap-3 sm:pl-7 lg:pl-8 2xl:pl-10"
+                className="grid w-full grid-cols-2 gap-x-4 gap-y-2 text-left text-xs leading-relaxed text-white/75 sm:gap-x-6 sm:gap-y-2 sm:text-sm lg:grid-cols-5 lg:gap-x-5"
               >
                 {skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="flex min-h-10 min-w-0 items-center justify-center rounded-md border border-cyber-neonGreen/20 bg-black/25 px-1 py-2 text-center text-[0.52rem] leading-tight text-white/75 transition-colors duration-200 hover:border-cyber-neonGreen/50 hover:bg-cyber-neonGreen/5 sm:min-h-11 sm:px-2 sm:text-xs xl:text-sm 2xl:text-base"
-                  >
-                    <span className="word delay-2 [overflow-wrap:anywhere]">{skill}</span>
+                  <span key={skill} className="min-w-0 whitespace-nowrap">
+                    <span className="word delay-2">{skill}</span>
                   </span>
                 ))}
               </div>
