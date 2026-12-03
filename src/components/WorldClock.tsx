@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { X } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 
 type Props = {
@@ -94,7 +95,7 @@ export default function WorldClock({ open, onClose }: Props) {
           aria-label={language === "es" ? "Cerrar" : "Close"}
           className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black text-sm text-white transition hover:border-cyber-neonGreen"
         >
-          ✕
+          <X size={18} strokeWidth={1.8} aria-hidden="true" />
         </button>
 
         {/* Zona local detectada */}
