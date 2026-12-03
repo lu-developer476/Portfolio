@@ -388,7 +388,7 @@ export default function AboutPage() {
                 key={language}
                 className="pl-5 sm:pl-7 lg:pl-8 2xl:pl-10 text-sm sm:text-base 2xl:text-lg leading-relaxed text-white/70"
               >
-                <span className="word delay-2">{skills.join(" · ")}</span>
+                <span className="word delay-2 [overflow-wrap:normal] [word-break:normal]">{skills.join(" · ")}</span>
               </p>
             </div>
           </div>
