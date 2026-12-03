@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { Swiper as SwiperInstance } from "swiper";
 import Link from "next/link";
 import "swiper/css";
-import "swiper/css/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
 import { useLanguage } from "@/lib/i18n";
 import { localizedPath } from "@/lib/routes";
 
@@ -50,6 +50,7 @@ export default function DevLabExperience() {
   const isEs = language === "es";
   const locale = isEs ? "es" : "en";
   const [activeTool, setActiveTool] = useState<ToolId>("json");
+  const swiperRef = useRef<SwiperInstance | null>(null);
   const [expandedTool, setExpandedTool] = useState<ToolId | null>(null);
   const [input, setInput] = useState(samples.json);
   const [output, setOutput] = useState("");
@@ -252,9 +253,9 @@ export default function DevLabExperience() {
 
 
       <section className="space-y-6" aria-label={copy.tools}>
+        <div className="relative">
         <Swiper
-          modules={[Navigation]}
-          navigation
+          onSwiper={(swiper) => { swiperRef.current = swiper; }}
           spaceBetween={12}
           slidesPerView={1.15}
           breakpoints={{
@@ -285,6 +286,13 @@ export default function DevLabExperience() {
             </SwiperSlide>
           ))}
         </Swiper>
+        <button type="button" className="swiper-chevron-nav swiper-chevron-nav-prev" onClick={() => swiperRef.current?.slidePrev()} aria-label={isEs ? "Herramienta anterior" : "Previous tool"}>
+          <ChevronLeft size={20} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+        <button type="button" className="swiper-chevron-nav swiper-chevron-nav-next" onClick={() => swiperRef.current?.slideNext()} aria-label={isEs ? "Herramienta siguiente" : "Next tool"}>
+          <ChevronRight size={20} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+        </div>
         {expandedTool && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={() => setExpandedTool(null)}>
             <section role="dialog" aria-modal="true" aria-labelledby="dev-lab-explanation-title" onClick={(event) => event.stopPropagation()} className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-cyber-gold/40 bg-[#080b0d] p-5 shadow-[0_0_40px_rgba(255,190,60,0.12)] sm:p-7">
