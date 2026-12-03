@@ -60,11 +60,11 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-24 -top-24 h-[300px] w-[300px] md:h-[420px] md:w-[420px] rounded-full bg-cyber-gold/15 blur-3xl hero-glow" />
       <div className="pointer-events-none absolute -right-24 top-0 h-[300px] w-[300px] md:h-[420px] md:w-[420px] rounded-full bg-cyber-violet/20 blur-3xl hero-glow" />
 
-      <div className="relative z-10 w-full max-w-5xl min-w-0">
+      <div className="relative z-10 w-full max-w-none min-w-0">
 
         <h1
           ref={titleRef}
-          className="max-w-full text-[clamp(1.8rem,7vw,2.7rem)] font-extrabold leading-[1.08] tracking-tight opacity-0 sm:text-4xl md:text-5xl lg:text-6xl"
+          className="w-full max-w-full text-[clamp(1.8rem,7vw,2.7rem)] font-extrabold leading-[1.08] tracking-tight opacity-0 sm:text-4xl md:text-5xl lg:text-[clamp(3.75rem,5vw,7rem)]"
         >
           <span className="text-cyber-gold block break-words">
             {t.hero.titleGold}
@@ -74,7 +74,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="mt-5 max-w-2xl break-words text-sm leading-relaxed text-white/75 sm:mt-6 sm:text-base md:text-lg">
+        <p className="mt-5 w-full max-w-none break-words text-sm leading-relaxed text-white/75 sm:mt-6 sm:text-base md:text-lg lg:text-[clamp(1.125rem,1.35vw,1.75rem)]">
 {t.hero.description}
         </p>
 
@@ -102,7 +102,7 @@ export default function Hero() {
           {stats.map((stat, index) => (
             <div
               key={stat.label}
-              className={index === 3 ? "col-span-2 col-start-2" : "col-span-2"}
+              className={index < 3 ? "col-span-2" : index === 3 ? "col-span-2 col-start-2" : "col-span-2 col-start-4"}
             >
               <Stat label={stat.label} value={stat.value} hint={stat.hint} />
             </div>
