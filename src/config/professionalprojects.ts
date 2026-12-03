@@ -41,7 +41,7 @@ export const professionalProjects: Project[] = [
     year: "2026",
     description: "Museo digital de arte y cultura que combina la experiencia interactiva y una colección diversa de obras. Desplegado en Framer.",
     tags: ["Edición Digital", "Arte Animado", "UX/UI", "Motion Design", "Framer"],
-    demo: "https://arkhe-digital-musem.framer.website/",
+    demo: "https://arkhemusem.framer.website/",
   },
   {
     slug: "grupo-meridiano",
