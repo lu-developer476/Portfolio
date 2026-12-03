@@ -412,10 +412,10 @@ export default function AboutPage() {
           ))}
 
           {techSections.slice(3).map(({ title, items }) => (
-            <div key={title} className={techRowClassName}>
+            <div key={title} className={primaryTechRowClassName}>
               <strong className="shrink-0">{techSectionTitles[title as keyof typeof techSectionTitles]}</strong>
 
-              <div className={iconGroupClassName}>
+              <div className={`${iconGroupClassName} lg:col-start-2 lg:row-start-2`}>
                 {items.map(([label, Icon, className]) => (
                   <TechIcon
                     key={label}
