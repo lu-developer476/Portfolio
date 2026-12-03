@@ -381,7 +381,7 @@ export default function AboutPage() {
 
             <div className="mt-6">
               <h3 className="mb-2 text-white/90 font-semibold">
-                <span className="text-lg font-semibold text-cyber-gold">{icon} {title}</span>
+                <span className="inline-flex items-center gap-2 text-lg font-semibold text-cyber-gold"><span aria-hidden="true">{icon}</span><span>{title}</span></span>
               </h3>
 
               <div
