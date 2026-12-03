@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { projectRecommendations } from "@/config/project-feedback-examples";
 
 type FeedbackComment = { id: string; name: string; rating: number; message: string; createdAt: number };
@@ -164,7 +165,7 @@ export default function ProjectFeedback({ projectSlug, projectTitle, language }:
         <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm" role="presentation" onClick={(event) => { event.stopPropagation(); setMode(null); }}>
           <section role="dialog" aria-modal="true" aria-label={mode === "recommendations" ? labels.recommendations : labels.comments} className="my-auto max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-cyber-gold/50 bg-[#09090d] p-5 shadow-[0_0_38px_rgba(250,204,21,0.14)] sm:p-6" onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
             <div className="flex justify-end">
-              <button type="button" onClick={() => setMode(null)} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white/70 hover:border-cyber-neonGreen hover:text-cyber-neonGreen" aria-label={labels.close}>✕</button>
+              <button type="button" onClick={() => setMode(null)} className="inline-flex items-center justify-center rounded-lg border border-white/15 px-3 py-2 text-sm text-white/70 hover:border-cyber-neonGreen hover:text-cyber-neonGreen" aria-label={labels.close}><X size={18} strokeWidth={1.8} aria-hidden="true" /></button>
             </div>
 
             {mode === "recommendations" ? (
