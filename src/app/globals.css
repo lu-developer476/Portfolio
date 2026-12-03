@@ -1436,7 +1436,7 @@ html:not([data-theme="dark"]) .footer-rights-glow {
 /* El rol se adapta al ancho disponible sin cambiar la estructura del Navbar. */
 @media (max-width: 1023px) {
   header .freelancer-role {
-    font-size: clamp(0.32rem, 1.55vw, 0.75rem);
+    font-size: clamp(0.4375rem, 1.795vw, 0.75rem);
     letter-spacing: 0;
     max-width: none;
     white-space: nowrap;
