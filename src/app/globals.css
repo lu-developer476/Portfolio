@@ -793,47 +793,56 @@ html[data-theme="galaxy"] .hud-circle {
   outline: none;
 }
 
-.projects-arrow-carousel .swiper-button-prev,
-.projects-arrow-carousel .swiper-button-next {
+.swiper-chevron-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  display: flex;
   width: 2.75rem;
   height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 9999px;
   background: rgba(0, 0, 0, 0.55);
-  color: #ffffff;
+  color: #facc15;
   backdrop-filter: blur(8px);
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
-/* Oculta el glifo nativo y cualquier sustituto textual: se retiran los labels añadidos. */
-.projects-arrow-carousel .swiper-button-prev::after,
-.projects-arrow-carousel .swiper-button-next::after {
-  content: none !important;
-  display: none !important;
-}
+.swiper-chevron-nav-prev { left: 0; }
+.swiper-chevron-nav-next { right: 0; }
 
-.projects-arrow-carousel .swiper-button-prev:hover,
-.projects-arrow-carousel .swiper-button-next:hover {
-  transform: scale(1.08);
+.swiper-chevron-nav:hover {
+  transform: translateY(-50%) scale(1.08);
   border-color: #05f7b7;
   background: rgba(0, 0, 0, 0.75);
+  color: #05f7b7;
 }
 
-html:not([data-theme="dark"]) .projects-arrow-carousel .swiper-button-prev,
-html:not([data-theme="dark"]) .projects-arrow-carousel .swiper-button-next {
+.swiper-chevron-nav:focus-visible {
+  outline: 2px solid #05f7b7;
+  outline-offset: 3px;
+}
+
+html:not([data-theme="dark"]) .swiper-chevron-nav {
   border-color: var(--theme-border);
   background: var(--theme-surface-strong);
   color: var(--theme-accent-2);
 }
 
+.swiper-chevron-nav-compact {
+  width: 1.9rem;
+  height: 1.9rem;
+}
 
 @media (max-width: 640px) {
   .projects-arrow-carousel {
     padding: 1rem 2.35rem 1.25rem !important;
   }
 
-  .projects-arrow-carousel .swiper-button-prev,
-  .projects-arrow-carousel .swiper-button-next {
+  .swiper-chevron-nav:not(.swiper-chevron-nav-compact) {
     width: 2.15rem;
     height: 2.15rem;
   }
@@ -845,23 +854,8 @@ html:not([data-theme="dark"]) .projects-arrow-carousel .swiper-button-next {
   padding: 0.35rem 2.25rem 0.25rem !important;
 }
 
-.modes-card-carousel .swiper-wrapper {
-  align-items: stretch;
-}
-
-.modes-card-carousel .swiper-slide {
-  height: auto;
-}
-
-.modes-card-carousel .swiper-button-prev,
-.modes-card-carousel .swiper-button-next {
-  width: 1.9rem;
-  height: 1.9rem;
-}
-
-.modes-card-carousel .swiper-button-prev::after,
-.modes-card-carousel .swiper-button-next::after {
-  font-size: 0.7rem;}
+.modes-card-carousel .swiper-wrapper { align-items: stretch; }
+.modes-card-carousel .swiper-slide { height: auto; }
 
 /* ============================= */
 /* Project live previews         */
