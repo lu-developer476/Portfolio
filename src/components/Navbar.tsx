@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import "swiper/css";
 import "swiper/css/navigation";
@@ -132,11 +133,11 @@ export default function Navbar() {
                 play();
               }}
               onMouseEnter={play}
-              aria-label={language === "es" ? "Abrir selector de idioma y tema" : "Open language and theme selector"}
+              aria-label={menuOpen ? (language === "es" ? "Cerrar selector de idioma y tema" : "Close language and theme selector") : (language === "es" ? "Abrir selector de idioma y tema" : "Open language and theme selector")}
               aria-expanded={menuOpen}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyber-gold/70 bg-black/70 text-xl leading-none text-cyber-gold shadow-[0_0_18px_rgba(250,204,21,0.16)] transition hover:border-cyber-neonGreen hover:text-cyber-neonGreen lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cyber-gold/70 bg-black/70  text-cyber-gold shadow-[0_0_18px_rgba(250,204,21,0.16)] transition hover:border-cyber-neonGreen hover:text-cyber-neonGreen lg:hidden"
             >
-              ☰
+              {menuOpen ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.8} aria-hidden="true" />}
             </button>
           </div>
 
@@ -163,11 +164,11 @@ export default function Navbar() {
                 play();
               }}
               onMouseEnter={play}
-              aria-label={language === "es" ? "Abrir selector de idioma y tema" : "Open language and theme selector"}
+              aria-label={menuOpen ? (language === "es" ? "Cerrar selector de idioma y tema" : "Close language and theme selector") : (language === "es" ? "Abrir selector de idioma y tema" : "Open language and theme selector")}
               aria-expanded={menuOpen}
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-cyber-gold/70 bg-black/70 text-xl leading-none text-cyber-gold shadow-[0_0_18px_rgba(250,204,21,0.16)] transition hover:border-cyber-neonGreen hover:text-cyber-neonGreen lg:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-cyber-gold/70 bg-black/70  text-cyber-gold shadow-[0_0_18px_rgba(250,204,21,0.16)] transition hover:border-cyber-neonGreen hover:text-cyber-neonGreen lg:flex"
             >
-              ☰
+              {menuOpen ? <X size={20} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.8} aria-hidden="true" />}
             </button>
 
             {menuOpen && (
@@ -268,9 +269,9 @@ export default function Navbar() {
             <button
               onClick={() => setOpen(false)}
               aria-label={language === "es" ? "Cerrar imagen de perfil" : "Close profile image"}
-              className="absolute -top-4 -right-4 bg-black border border-white/20 rounded-full w-10 h-10 text-white text-sm hover:border-cyber-neonGreen transition"
+              className="absolute -top-4 -right-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black text-white transition hover:border-cyber-neonGreen"
             >
-              ✕
+              <X size={20} strokeWidth={1.8} aria-hidden="true" />
             </button>
           </div>
         </div>
