@@ -220,6 +220,7 @@ export default function AboutPage() {
       title: "Languages",
       items: [
         ["CoffeeScript", CoffeeScriptIcon, iconClassName],
+        ["Haxe", HaxeIcon, iconClassName],
       ],
     },
     {
@@ -227,7 +228,6 @@ export default function AboutPage() {
       items: [
         ["Alpine.js", AlpineJSIcon, iconClassName],
         ["Bootstrap", BootstrapIcon, iconClassName],
-        ["Haxe", HaxeIcon, iconClassName],
         ["Melon.js", MelonJSIcon, iconClassName],
         ["Phaser", PhaserIcon, iconClassName],
       ],
