@@ -301,61 +301,7 @@ export default function AboutPage() {
       ],
     },
     {
-function TechIcon({ label, Icon, className }: TechIconProps) {
-  const animationClassName = labelAnimationClass(className);
-  const labelContainerRef = useRef<HTMLSpanElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const container = labelContainerRef.current;
-    const text = labelRef.current;
-
-    if (!container || !text) return;
-
-    const fitLabel = () => {
-      // Restore the responsive base size before measuring each time.
-      text.style.fontSize = "";
-
-      const availableWidth = container.clientWidth;
-      const textWidth = text.scrollWidth;
-
-      if (!availableWidth || !textWidth || textWidth <= availableWidth) return;
-
-      const baseFontSize = Number.parseFloat(window.getComputedStyle(text).fontSize);
-      text.style.fontSize = `${baseFontSize * (availableWidth / textWidth)}px`;
-    };
-
-    fitLabel();
-
-    const resizeObserver =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(fitLabel) : null;
-
-    resizeObserver?.observe(container);
-    window.addEventListener("resize", fitLabel);
-
-    return () => {
-      resizeObserver?.disconnect();
-      window.removeEventListener("resize", fitLabel);
-    };
-  }, [label]);
-
-  return (
-    <span className="flex w-full min-w-0 flex-col items-center gap-1 text-center text-[0.6rem] leading-tight text-white/70 sm:text-[0.65rem]">
-      <span className={animationClassName}>
-        <Icon className={iconPresentationClass(className)} />
-      </span>
-      <span ref={labelContainerRef} className="block w-full min-w-0 overflow-hidden">
-        <span
-          ref={labelRef}
-          className={`${animationClassName} inline-block whitespace-nowrap`}
-          style={{ whiteSpace: "nowrap", overflowWrap: "normal", wordBreak: "normal" }}
-        >
-          {label}
-        </span>
-      </span>
-    </span>
-  );
-}      title: "Tools",
+      title: "Tools",
       items: [
         ["Canva", CanvaIcon, delayedIconClassName(3)],
         ["CapCut", CapCutIcon, delayedIconClassName(3)],
