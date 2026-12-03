@@ -386,7 +386,7 @@ export default function AboutPage() {
 
               <div
                 key={language}
-                className="grid w-full grid-cols-2 gap-x-4 gap-y-2 text-left text-xs leading-relaxed text-white/75 sm:gap-x-6 sm:gap-y-2 sm:text-sm lg:grid-cols-5 lg:gap-x-5"
+                className="grid w-full grid-cols-2 gap-x-4 gap-y-2 pl-5 text-left text-xs leading-relaxed text-white/75 sm:gap-x-6 sm:gap-y-2 sm:pl-7 sm:text-sm lg:grid-cols-5 lg:gap-x-5 lg:pl-8 2xl:pl-10"
               >
                 {skills.map((skill) => (
                   <span key={skill} className="min-w-0 whitespace-nowrap">
