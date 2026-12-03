@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { personalProjects } from "@/config/personalprojects";
 import type { Project } from "@/types/project";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
-import "swiper/css/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
 import { useHoverSound } from "@/lib/useHoverSound";
 import { useLanguage } from "@/lib/i18n";
 import ProjectFeedback from "@/components/ProjectFeedback";
@@ -22,15 +22,16 @@ export default function ProjectsCarousel({ expanded = false, items = personalPro
   const { play } = useHoverSound("zoom");
   const { language, t } = useLanguage();
   const [enabledPreviews, setEnabledPreviews] = useState<Record<string, boolean>>({});
+  const swiperRef = useRef<SwiperInstance | null>(null);
 
   return (
-    <Swiper
-      modules={[Navigation]}
-      navigation
-      spaceBetween={24}
-      slidesPerView={1}
-      className="projects-arrow-carousel"
-    >
+    <div className="relative">
+      <Swiper
+        onSwiper={(swiper) => { swiperRef.current = swiper; }}
+        spaceBetween={24}
+        slidesPerView={1}
+        className="projects-arrow-carousel"
+      >
       {list.map((p) => {
         const isPreviewEnabled = Boolean(enabledPreviews[p.slug]);
         const localizedTitle = language === "en"
@@ -161,6 +162,13 @@ export default function ProjectsCarousel({ expanded = false, items = personalPro
           </SwiperSlide>
         );
       })}
-    </Swiper>
+      </Swiper>
+      <button type="button" className="swiper-chevron-nav swiper-chevron-nav-prev" onClick={() => swiperRef.current?.slidePrev()} aria-label={language === "es" ? "Proyecto anterior" : "Previous project"}>
+        <ChevronLeft size={20} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+      <button type="button" className="swiper-chevron-nav swiper-chevron-nav-next" onClick={() => swiperRef.current?.slideNext()} aria-label={language === "es" ? "Proyecto siguiente" : "Next project"}>
+        <ChevronRight size={20} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+    </div>
   );
 }
