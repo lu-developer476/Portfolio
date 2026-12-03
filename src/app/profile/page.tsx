@@ -78,6 +78,7 @@ type TechIconProps = {
 const iconClassName = "w-7 h-7 word delay-0";
 const delayedIconClassName = (delay: number) => `w-7 h-7 word delay-${delay}`;
 const techRowClassName = "grid gap-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-center sm:gap-5";
+const primaryTechRowClassName = "grid gap-3 lg:grid-cols-[8.5rem_minmax(0,1fr)] lg:items-start lg:gap-x-5 lg:gap-y-3";
 const iconGroupClassName = "grid w-full min-w-0 grid-cols-5 justify-items-center gap-x-1 gap-y-4 sm:gap-x-2 lg:gap-x-3";
 const skillListClassName = "skills-list grid grid-cols-2 lg:grid-cols-5 gap-2 text-sm text-cyber-neonGreen/60";
 
@@ -394,10 +395,10 @@ export default function AboutPage() {
         </h3>
         <div key={language} className="w-full max-w-full overflow-hidden rounded-xl border border-white/10 bg-black/35 p-4 sm:p-5 md:p-6 space-y-4 text-white/85 leading-7">
           {techSections.slice(0, 3).map(({ title, items }) => (
-            <div key={title} className={techRowClassName}>
+            <div key={title} className={primaryTechRowClassName}>
               <strong className="shrink-0">{techSectionTitles[title as keyof typeof techSectionTitles]}</strong>
 
-              <div className={iconGroupClassName}>
+              <div className={`${iconGroupClassName} lg:col-start-2 lg:row-start-2`}>
                 {items.map(([label, Icon, className]) => (
                   <TechIcon
                     key={label}
