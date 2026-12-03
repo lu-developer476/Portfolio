@@ -64,12 +64,12 @@ export default function Hero() {
 
         <h1
           ref={titleRef}
-          className="w-full max-w-full text-[clamp(1.8rem,7vw,2.7rem)] font-extrabold leading-[1.08] tracking-tight opacity-0 sm:text-4xl md:text-5xl lg:text-[clamp(3.75rem,5vw,7rem)]"
+          className="w-full max-w-full text-[clamp(1.05rem,5.2vw,2.7rem)] font-extrabold leading-[1.08] tracking-tight opacity-0 sm:text-[clamp(1.8rem,5.2vw,2.7rem)] md:text-[clamp(2rem,5.2vw,2.7rem)] lg:text-[clamp(3.75rem,5vw,7rem)]"
         >
-          <span className="text-cyber-gold block break-words">
+          <span className="text-cyber-gold block whitespace-nowrap">
             {t.hero.titleGold}
           </span>
-          <span className="text-white block break-words">
+          <span className="text-white block whitespace-nowrap">
             {t.hero.titleWhite}
           </span>
         </h1>
