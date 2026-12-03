@@ -1106,8 +1106,7 @@ label {
     border-radius: 1rem;
   }
 
-  .projects-arrow-carousel .swiper-button-prev,
-  .projects-arrow-carousel .swiper-button-next {
+  .swiper-chevron-nav:not(.swiper-chevron-nav-compact) {
     width: 1.8rem;
     height: 1.8rem;
   }
