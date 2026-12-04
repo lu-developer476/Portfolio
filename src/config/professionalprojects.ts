@@ -7,7 +7,7 @@ export const professionalProjects: Project[] = [
     slug: "chint",
     title: "CHINT",
     year: "2024",
-    description: "Sitio web reversionado con enfoque en el análisis entre la IA e interacción social en la actualidad. Desplegado en Netlify.",
+    description: "Blog reversionado con enfoque en el análisis entre la IA e interacción social en la actualidad. Desplegado en Netlify.",
     tags: ["HTML", "CSS", "UX/UI", "Netlify"],
     demo: "https://chint.netlify.app/",
   },
