@@ -7,7 +7,7 @@ export default function Footer() {
 
   const footerText =
     language === "es"
-      ? "Todos los derechos reservados - Diseño y Programación por Lucas Montenegro ®"
+      ? "Todos los derechos reservados - Diseño y Programación realizado por Lucas Montenegro ®"
       : "All rights reserved - Design and Programming by Lucas Montenegro ®";
 
   const footerParts = footerText.split(
