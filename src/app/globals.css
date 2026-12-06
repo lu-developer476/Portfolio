@@ -1436,5 +1436,14 @@ html:not([data-theme="dark"]) .footer-rights-glow {
   }
 }
 
+/* Tablet y Mobile: mantener el botón de cierre dentro del modal y fuera del contenido. */
+@media (max-width: 1023px) {
+  .world-clock {
+    padding-top: 4rem;
+  }
 
-
+  .world-clock-close {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+}

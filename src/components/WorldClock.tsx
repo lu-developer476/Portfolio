@@ -17,6 +17,9 @@ const ZONES: Zone[] = [
   { labelEs: "Brasil", labelEn: "Brazil", tz: "America/Sao_Paulo", flag: "🇧🇷" },
   { labelEs: "Perú", labelEn: "Peru", tz: "America/Lima", flag: "🇵🇪" },
   { labelEs: "México", labelEn: "Mexico", tz: "America/Mexico_City", flag: "🇲🇽" },
+  { labelEs: "Canadá (Toronto)", labelEn: "Canada (Toronto)", tz: "America/Toronto", flag: "🇨🇦" },
+  { labelEs: "Colombia", labelEn: "Colombia", tz: "America/Bogota", flag: "🇨🇴" },
+  { labelEs: "Venezuela", labelEn: "Venezuela", tz: "America/Caracas", flag: "🇻🇪" },
   { labelEs: "EE. UU. (NY)", labelEn: "USA (New York)", tz: "America/New_York", flag: "🇺🇸" },
   { labelEs: "EE. UU. (LA)", labelEn: "USA (Los Angeles)", tz: "America/Los_Angeles", flag: "🇺🇸" },
   { labelEs: "España", labelEn: "Spain", tz: "Europe/Madrid", flag: "🇪🇸" },
@@ -93,7 +96,7 @@ export default function WorldClock({ open, onClose }: Props) {
         <button
           onClick={onClose}
           aria-label={language === "es" ? "Cerrar" : "Close"}
-          className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black text-sm text-white transition hover:border-cyber-neonGreen"
+          className="world-clock-close absolute -right-3 -top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black text-sm text-white transition hover:border-cyber-neonGreen"
         >
           <X size={18} strokeWidth={1.8} aria-hidden="true" />
         </button>
