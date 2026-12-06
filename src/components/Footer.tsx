@@ -15,8 +15,8 @@ export default function Footer() {
   );
 
   return (
-    <footer className="relative z-10 border-t border-white/10 py-10">
-      <div className="mx-auto w-full max-w-6xl px-4 text-center text-[9px] leading-relaxed text-white/70 sm:text-[10px]">
+    <footer className="relative z-10 border-t border-white/10 py-[1.675rem] sm:py-[calc(2rem-2.94px)]">
+      <div className="mx-auto w-full max-w-6xl px-4 text-center text-[10.35px] leading-relaxed text-white/70 sm:text-[11.5px]">
         <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 break-words">
           <span className="text-cyber-gold">©</span> {new Date().getFullYear()}{" "}
           {footerParts.map((part, index) => {
