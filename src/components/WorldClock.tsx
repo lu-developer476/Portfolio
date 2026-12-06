@@ -13,18 +13,18 @@ type Zone = { labelEs: string; labelEn: string; tz: string; flag: string };
 
 const ZONES: Zone[] = [
   { labelEs: "Argentina", labelEn: "Argentina", tz: "America/Argentina/Buenos_Aires", flag: "🇦🇷" },
-  { labelEs: "Chile", labelEn: "Chile", tz: "America/Santiago", flag: "🇨🇱" },
   { labelEs: "Brasil", labelEn: "Brazil", tz: "America/Sao_Paulo", flag: "🇧🇷" },
-  { labelEs: "Perú", labelEn: "Peru", tz: "America/Lima", flag: "🇵🇪" },
-  { labelEs: "México", labelEn: "Mexico", tz: "America/Mexico_City", flag: "🇲🇽" },
   { labelEs: "Canadá (Toronto)", labelEn: "Canada (Toronto)", tz: "America/Toronto", flag: "🇨🇦" },
+  { labelEs: "Chile", labelEn: "Chile", tz: "America/Santiago", flag: "🇨🇱" },
   { labelEs: "Colombia", labelEn: "Colombia", tz: "America/Bogota", flag: "🇨🇴" },
-  { labelEs: "Venezuela", labelEn: "Venezuela", tz: "America/Caracas", flag: "🇻🇪" },
-  { labelEs: "EE. UU. (NY)", labelEn: "USA (New York)", tz: "America/New_York", flag: "🇺🇸" },
   { labelEs: "EE. UU. (LA)", labelEn: "USA (Los Angeles)", tz: "America/Los_Angeles", flag: "🇺🇸" },
+  { labelEs: "EE. UU. (NY)", labelEn: "USA (New York)", tz: "America/New_York", flag: "🇺🇸" },
   { labelEs: "España", labelEn: "Spain", tz: "Europe/Madrid", flag: "🇪🇸" },
+  { labelEs: "Japón", labelEn: "Japan", tz: "Asia/Tokyo", flag: "🇯🇵" },
+  { labelEs: "México", labelEn: "Mexico", tz: "America/Mexico_City", flag: "🇲🇽" },
+  { labelEs: "Perú", labelEn: "Peru", tz: "America/Lima", flag: "🇵🇪" },
   { labelEs: "Reino Unido", labelEn: "United Kingdom", tz: "Europe/London", flag: "🇬🇧" },
-  { labelEs: "Japón", labelEn: "Japan", tz: "Asia/Tokyo", flag: "🇯🇵" }
+  { labelEs: "Venezuela", labelEn: "Venezuela", tz: "America/Caracas", flag: "🇻🇪" }
 ];
 
 function formatTime(date: Date, tz: string, locale: string) {
