@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import "./references.css";
 import Navbar from "@/components/Navbar";
 import { LanguageProvider } from "@/lib/i18n";
 import Footer from "@/components/Footer";
 import ThemeAtmosphere from "@/components/ThemeAtmosphere";
+import RecruiterAnalytics from "@/components/RecruiterAnalytics";
 
 const siteUrl = "https://lu-dev-portfolio.vercel.app";
 const siteTitle = "Portfolio Digital";
@@ -78,7 +79,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </div>
         </LanguageProvider>
-        <Analytics />
+        <RecruiterAnalytics />
+        <Analytics route={null} />
       </body>
     </html>
   );
