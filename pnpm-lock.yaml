@@ -188,8 +188,8 @@ importers:
         specifier: latest
         version: 0.0.2(supports-color@5.5.0)
       nodemailer:
-        specifier: ^10.6.10
-        version: 10.6.10
+        specifier: ^11.4.0
+        version: 11.4.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -3190,8 +3190,8 @@ packages:
     resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.10:
-    resolution: {integrity: sha512-/KBL4vgOhNpd+PHMs/OgZlRE/wcuMi1yQGqL4vewNNqmDxmnHF4QIx7fTdNEOsTpF/HWQPFVvuekno2YQNfA2Q==}
+  nodemailer@11.4.0:
+    resolution: {integrity: sha512-QBKGdTjfrPZQaqVYiq8fORsH4/kDb3gSoYtARkD0RPTP51OXm1eZdWW1lBapbTpHWq5vQrrL7vj60O3fYZzUSw==}
     engines: {node: '>=20.0.0'}
 
   nth-check@1.0.2:
@@ -7088,7 +7088,7 @@ snapshots:
 
   node-releases@2.0.70: {}
 
-  nodemailer@10.6.10: {}
+  nodemailer@11.4.0: {}
 
   nth-check@1.0.2:
     dependencies:
