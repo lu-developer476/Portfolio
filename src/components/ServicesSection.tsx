@@ -22,7 +22,7 @@ const serviceCopy = {
       {
         icon: "🧭",
         name: "Landing Page",
-        price: "USD 150 - 300",
+        price: "USD 180 - 350",
         description: "Una página para presentar un negocio, servicio o campaña y convertir visitas en consultas.",
         includes: [
           "Una página adaptable a móvil, tablet y escritorio",
@@ -36,7 +36,7 @@ const serviceCopy = {
       {
         icon: "🏢",
         name: "Sitio Web profesional",
-        price: "USD 350 - 700",
+        price: "USD 400 - 720",
         description: "Una presencia digital ordenada para profesionales, comercios, consultoras y pequeñas empresas.",
         includes: [
           "Sitio institucional de aproximadamente 5–10 páginas, según alcance",
@@ -50,7 +50,7 @@ const serviceCopy = {
       {
         icon: "🛍️",
         name: "Catálogo o Tienda online",
-        price: "USD 800 - 1.500",
+        price: "USD 900 - 1.750",
         description: "Para mostrar productos y habilitar compras mediante una plataforma o una solución acordada para el negocio.",
         includes: [
           "Catálogo de hasta unos 50 productos como referencia",
@@ -64,7 +64,7 @@ const serviceCopy = {
       {
         icon: "⚙️",
         name: "Aplicación Web a medida (SPA)",
-        price: "Desde USD 1.000",
+        price: "Desde USD 1.250",
         description: "Una aplicación web a medida, como una Single Page Application (SPA), para resolver procesos que una web convencional no cubre.",
         includes: [
           "Relevamiento de requisitos y propuesta técnica",
@@ -77,7 +77,7 @@ const serviceCopy = {
       {
         icon: "🛠️",
         name: "Rediseño y Optimización",
-        price: "USD 200 - 500",
+        price: "USD 250 - 550",
         description: "Para mejorar un sitio existente sin rehacerlo necesariamente desde cero.",
         includes: [
           "Revisión inicial de problemas y prioridades",
@@ -109,7 +109,7 @@ const serviceCopy = {
       {
         icon: "🔧",
         name: "Mantenimiento básico",
-        price: "USD 30 - 60 / mes",
+        price: "USD 45 - 75 / mes",
         description: "Referencia para un abono limitado: revisiones básicas, pequeñas correcciones y soporte acordado. Nuevas funciones o tareas que excedan el alcance se cotizan aparte."
       },
       {
@@ -133,9 +133,9 @@ const serviceCopy = {
     ],
     sourcesTitle: "Referencias",
     sources: [
-      { label: "Tarifario.info · tarifas de desarrollo web en Argentina (septiembre de 2026)", url: "https://tarifario.info/desarrollo-web/" },
-      { label: "Freelancer.ar · rangos freelance publicados para 2026", url: "https://freelancer.ar/cuanto-cobrar-por-una-pagina-web-en-argentina-precios-de-freelancers/" },
-      { label: "Point Web · costos de mantenimiento web (agosto de 2026)", url: "https://pointweb.com.ar/guias/cuanto-cuesta-mantener-una-pagina-web/" }
+      { label: "FrandoWeb · precios de desarrollo web en Argentina (vigentes hasta enero de 2027)", url: "https://frandoweb.com.ar/cuanto-cuesta-hacer-una-pagina-web" },
+      { label: "BacchisWork · relevamiento de 16 estudios y freelancers (diciembre de 2026)", url: "https://bacchiswork.com.ar/blog/relevamiento-precios-paginas-web-argentina/" },
+      { label: "Tecnesio · tarifas freelance con experiencia y mantenimiento (diciembre de 2026)", url: "https://tecnesio.com.ar/blog/cuanto-cobrar-por-una-pagina-web/" }
     ]
   },
   en: {
@@ -147,7 +147,7 @@ const serviceCopy = {
       {
         icon: "🧭",
         name: "Landing Page",
-        price: "USD 150 - 300",
+        price: "USD 180 - 350",
         description: "A single page to present a business, service, or campaign and turn visits into inquiries.",
         includes: [
           "One page responsive across mobile, tablet, and desktop",
@@ -161,7 +161,7 @@ const serviceCopy = {
       {
         icon: "🏢",
         name: "Professional Website",
-        price: "USD 350 - 700",
+        price: "USD 400 - 720",
         description: "A clear digital presence for professionals, shops, consultants, and small businesses.",
         includes: [
           "Institutional website of roughly 5–10 pages, depending on scope",
@@ -175,7 +175,7 @@ const serviceCopy = {
       {
         icon: "🛍️",
         name: "Catalog or Online Store",
-        price: "USD 800 - 1,500",
+        price: "USD 900 - 1,750",
         description: "A product catalog and online purchasing flow using an agreed platform or solution.",
         includes: [
           "Catalog of up to around 50 products as a reference",
@@ -189,7 +189,7 @@ const serviceCopy = {
       {
         icon: "⚙️",
         name: "Single Page Application (SPA)",
-        price: "From USD 1,000",
+        price: "From USD 1,250",
         description: "A tailored solution when a conventional website cannot handle the required workflow.",
         includes: [
           "Requirements review and technical proposal",
@@ -202,7 +202,7 @@ const serviceCopy = {
       {
         icon: "🛠️",
         name: "Redesign and Optimization",
-        price: "USD 200 - 500",
+        price: "USD 250 - 550",
         description: "Improve an existing site without necessarily rebuilding everything from scratch.",
         includes: [
           "Initial review of issues and priorities",
@@ -234,7 +234,7 @@ const serviceCopy = {
       {
         icon: "🔧",
         name: "Basic maintenance",
-        price: "USD 30 - 60 / month",
+        price: "USD 45 - 75 / month",
         description: "Reference price for a limited retainer: basic checks, small fixes, and agreed support. New features or work outside scope are quoted separately."
       },
       {
@@ -258,9 +258,9 @@ const serviceCopy = {
     ],
     sourcesTitle: "References",
     sources: [
-      { label: "Tarifario.info · web development rates in Argentina (September 2026)", url: "https://tarifario.info/desarrollo-web/" },
-      { label: "Freelancer.ar · freelance pricing ranges published for 2026", url: "https://freelancer.ar/cuanto-cobrar-por-una-pagina-web-en-argentina-precios-de-freelancers/" },
-      { label: "Point Web · website maintenance costs (August 2026)", url: "https://pointweb.com.ar/guias/cuanto-cuesta-mantener-una-pagina-web/" }
+      { label: "FrandoWeb · web development prices in Argentina (valid through January 2027, Spanish)", url: "https://frandoweb.com.ar/cuanto-cuesta-hacer-una-pagina-web" },
+      { label: "BacchisWork · survey of 16 studios and freelancers (December 2026, Spanish)", url: "https://bacchiswork.com.ar/blog/relevamiento-precios-paginas-web-argentina/" },
+      { label: "Tecnesio · experienced freelance and maintenance rates (December 2026, Spanish)", url: "https://tecnesio.com.ar/blog/cuanto-cobrar-por-una-pagina-web/" }
     ]
   }
 } as const;
@@ -274,8 +274,8 @@ function getArsEquivalent(price: string, rate: number, language: "es" | "en") {
   if (!amounts?.length || amounts.some((amount) => !Number.isFinite(amount))) return null;
 
   const formatter = new Intl.NumberFormat("es-AR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
   });
   const converted = amounts.map((amount) => `$ ${formatter.format(amount * rate)}.-`);
   const equivalent = converted.length > 1
